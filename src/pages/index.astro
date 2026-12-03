@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import SpotLayers from '../components/SpotLayers.astro';
-import HeroSketch from '../components/HeroSketch.astro';
 import { services, projects, process, testimonials, img, pressPdf } from '../data/site';
 
 const featured = ['tradgard-naset-i-goteborg', 'tradgard-orgryte-i-goteborg', 'brf-ojersjo-partille', 'bakat-frolunda-torg', 'interiorbelysning-villa-vassingso-i-onsala']
@@ -16,35 +15,24 @@ const featured = ['tradgard-naset-i-goteborg', 'tradgard-orgryte-i-goteborg', 'b
   image="2026/10/Dragarbild-scaled-1.webp"
   imageAlt="Trädgård i blå timmen där terrasser av corten, perenner och träd lyses upp av varmt ljus."
 >
-  <!-- Intro: en lampa sänks ner och tänder logotypen. Visas en gång per besök, hoppas över vid klick/tangent/scroll. -->
-  <div class="intro">
-    <div class="intro__cone" aria-hidden="true"></div>
-    <div class="intro__lamp" aria-hidden="true">
-      <span class="intro__cord"></span><span class="intro__shade"></span><span class="intro__bulb"></span>
-    </div>
-    <img class="intro__logo" src={img('2026/10/glimra-ljusdesign-logga.webp')} alt="" width="380" height="127" />
-    <button class="intro__skip" type="button">Hoppa över</button>
-  </div>
-
   <!-- HERO -->
-  <section class="hero spot" aria-labelledby="hero-rubrik">
+  <section class="hero dark spot" aria-labelledby="hero-rubrik">
     <div class="hero__media">
       <img
         class="night"
         src={img('2026/10/Dragarbild-scaled-1-1536x1152.webp')}
-        srcset={`${img('2026/10/Dragarbild-scaled-1-768x576.webp')} 768w, ${img('2026/10/Dragarbild-scaled-1-1024x768.webp')} 1024w, ${img('2026/10/Dragarbild-scaled-1-1536x1152.webp')} 1536w, ${img('2026/10/Dragarbild-scaled-1-2048x1536.webp')} 2048w`}
+        srcset={`${img('2026/10/Dragarbild-scaled-1-768x576.webp', true)} 768w, ${img('2026/10/Dragarbild-scaled-1-1024x768.webp', true)} 1024w, ${img('2026/10/Dragarbild-scaled-1-1536x1152.webp', true)} 1536w, ${img('2026/10/Dragarbild-scaled-1-2048x1536.webp', true)} 2048w, ${img('2026/10/Dragarbild-scaled-1.webp')} 2560w`}
         sizes="100vw"
         alt="Trädgård i blå timmen där terrasser av corten, perenner och träd lyses upp av varmt ljus."
         fetchpriority="high"
         width="2560"
         height="1920"
       />
-      <div class="day"><HeroSketch /></div>
     </div>
     <SpotLayers variant="tradgard" />
     <div class="wrap hero__content">
       <p class="eyebrow">Ljusdesign · Göteborg & Västsverige</p>
-      <h1 id="hero-rubrik">Låt trädgården <em>glimra</em> när mörkret faller</h1>
+      <h1 id="hero-rubrik">Låt trädgården glimra när mörkret faller</h1>
       <p class="lead">
         Arkitektonisk ljusdesign för trädgård, fasad och utemiljö – och för hemmet inomhus. Av ljusdesignern
         Kristina Karlberg, med provbelysning på plats innan något installeras.
@@ -58,13 +46,12 @@ const featured = ['tradgard-naset-i-goteborg', 'tradgard-orgryte-i-goteborg', 'b
   </section>
 
   <!-- FILOSOFI -->
-  <section class="section spot" aria-labelledby="filosofi">
-    <SpotLayers variant="fasad" />
+  <section class="section" aria-labelledby="filosofi">
     <div class="wrap statement-grid">
       <div class="reveal">
         <p class="eyebrow" id="filosofi">Mindre armaturer, mer känsla</p>
         <p class="statement">
-          Oftast behövs inte mängder med strålkastare. Det är <em>ett träd, ett berg eller en stenmur</em> som lyfts fram med rätt ljus.
+          Oftast behövs inte mängder med strålkastare. Det är ett träd, ett berg eller en stenmur som lyfts fram med rätt ljus.
         </p>
       </div>
       <ul class="spec reveal" aria-label="Det Glimra alltid tänker på">
@@ -78,7 +65,7 @@ const featured = ['tradgard-naset-i-goteborg', 'tradgard-orgryte-i-goteborg', 'b
   </section>
 
   <!-- SCROLLYTELLING: dimmern -->
-  <section class="story" data-story aria-labelledby="story-rubrik">
+  <section class="story dark" data-story aria-labelledby="story-rubrik">
     <div class="wrap story__grid">
       <div class="story__steps">
         <div class="story__step">
@@ -101,7 +88,7 @@ const featured = ['tradgard-naset-i-goteborg', 'tradgard-orgryte-i-goteborg', 'b
       </div>
       <div class="story__stage">
         <div class="story__frame">
-          <img class="lit" src={img('2026/10/Fasadbelysning-Askim-scaled-1-1152x1536.jpg')} srcset={`${img('2026/10/Fasadbelysning-Askim-scaled-1-768x1024.jpg')} 768w, ${img('2026/10/Fasadbelysning-Askim-scaled-1-1152x1536.jpg')} 1152w, ${img('2026/10/Fasadbelysning-Askim-scaled-1-1536x2048.jpg')} 1536w`} sizes="(max-width: 900px) 100vw, 50vw" alt="Villa i New England-stil med varma fasadlyktor och upplysta växter vid entrén." loading="lazy" decoding="async" width="1920" height="2560" />
+          <img class="lit" src={img('2026/10/Fasadbelysning-Askim-scaled-1-1152x1536.jpg')} srcset={`${img('2026/10/Fasadbelysning-Askim-scaled-1-768x1024.jpg', true)} 768w, ${img('2026/10/Fasadbelysning-Askim-scaled-1-1152x1536.jpg', true)} 1152w, ${img('2026/10/Fasadbelysning-Askim-scaled-1-1536x2048.jpg', true)} 1536w, ${img('2026/10/Fasadbelysning-Askim-scaled-1.jpg')} 1920w`} sizes="(max-width: 900px) 100vw, 50vw" alt="Villa i New England-stil med varma fasadlyktor och upplysta växter vid entrén." loading="lazy" decoding="async" width="1920" height="2560" />
           <div class="warm" aria-hidden="true"></div>
           <div class="dimmer" role="meter" aria-label="Dimmer" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
             <span class="dimmer__value" aria-hidden="true">0 %</span>
@@ -120,7 +107,7 @@ const featured = ['tradgard-naset-i-goteborg', 'tradgard-orgryte-i-goteborg', 'b
       <div class="section-head section-head--split reveal">
         <div>
           <p class="eyebrow">Tjänster</p>
-          <h2 id="tjanster">Rätt ljus från början – <em>utan dyra felköp</em></h2>
+          <h2 id="tjanster" class="u">Rätt ljus från början – utan dyra felköp</h2>
         </div>
         <a class="link-arrow" href="/faq/">Vanliga frågor <span aria-hidden="true">→</span></a>
       </div>
@@ -139,12 +126,12 @@ const featured = ['tradgard-naset-i-goteborg', 'tradgard-orgryte-i-goteborg', 'b
   </section>
 
   <!-- PROJEKT -->
-  <section class="section alt" aria-labelledby="projekt">
+  <section class="section dark" aria-labelledby="projekt">
     <div class="wrap">
       <div class="section-head section-head--split reveal">
         <div>
           <p class="eyebrow">Projekt</p>
-          <h2 id="projekt">Platser som fått <em>nytt liv</em> efter skymningen</h2>
+          <h2 id="projekt">Platser som fått nytt liv efter skymningen</h2>
         </div>
         <a class="link-arrow" href="/projekt/">Alla projekt <span aria-hidden="true">→</span></a>
       </div>
@@ -155,12 +142,11 @@ const featured = ['tradgard-naset-i-goteborg', 'tradgard-orgryte-i-goteborg', 'b
   </section>
 
   <!-- PROCESS -->
-  <section class="section spot" aria-labelledby="process">
-    <SpotLayers variant="fasad" />
+  <section class="section" aria-labelledby="process">
     <div class="wrap">
       <div class="section-head reveal">
         <p class="eyebrow">Så går det till</p>
-        <h2 id="process">Från första samtal till <em>färdig ljussättning</em></h2>
+        <h2 id="process" class="u">Från första samtal till färdig ljussättning</h2>
       </div>
       <ol class="steps">
         {process.map((s) => <li class="reveal"><h3>{s.title}</h3><p>{s.text}</p></li>)}
@@ -177,7 +163,7 @@ const featured = ['tradgard-naset-i-goteborg', 'tradgard-orgryte-i-goteborg', 'b
       </figure>
       <div class="split__body reveal">
         <p class="eyebrow">Om Glimra</p>
-        <h2 id="om">”Människor ska kunna njuta av <em>vackert ljus</em> i sin vardag”</h2>
+        <h2 id="om">”Människor ska kunna njuta av vackert ljus i sin vardag”</h2>
         <p class="lead">
           Glimra Ljusdesign drivs av Kristina Karlberg i Nya Varvet, Göteborg. Hon kombinerar konstnärligt uttryck
           med tekniska lösningar och samarbetar med elektriker, arkitekter, snickare och trädgårdsmästare.

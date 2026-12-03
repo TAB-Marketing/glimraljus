@@ -2,7 +2,10 @@
 // Bilderna ligger kvar i WordPress mediabibliotek tills vidare – byt UPLOADS
 // till '/bilder/' när filerna flyttats in i /public/bilder.
 export const UPLOADS = 'https://glimraljus.se/wp-content/uploads/';
-export const img = (path: string) => (path.startsWith('http') ? path : UPLOADS + path);
+// Använd alltid originalfilen (största versionen i WordPress), inte nedskalade -768x1024-varianter.
+// Hero-bilden har egen srcset och skickar sina storlekar med full: true.
+export const img = (path: string, full = false) =>
+  path.startsWith('http') ? path : UPLOADS + (full ? path : path.replace(/-\d{2,4}x\d{2,4}(\.\w+)$/, '$1'));
 
 export const contact = {
   company: 'Glimra Ljusdesign',

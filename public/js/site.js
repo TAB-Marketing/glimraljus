@@ -2,40 +2,6 @@
 (() => {
   const root = document.documentElement;
 
-  // Tänd/Släck – dag- och nattläge
-  const toggles = document.querySelectorAll('[data-theme-toggle]');
-  const meta = document.querySelector('meta[name=theme-color]');
-  const syncTheme = () => {
-    const day = root.dataset.theme === 'dag';
-    toggles.forEach((t) => {
-      t.setAttribute('aria-checked', String(day));
-      t.setAttribute('aria-label', day ? 'Släck ljuset – byt till nattläge' : 'Tänd ljuset – byt till dagläge');
-      const label = t.querySelector('.switch__label');
-      if (label) label.textContent = day ? 'Tänt' : 'Släckt';
-    });
-    if (meta) meta.setAttribute('content', day ? '#f3efe7' : '#0a0a0c');
-  };
-  syncTheme();
-  toggles.forEach((t) => t.addEventListener('click', () => {
-    root.dataset.theme = root.dataset.theme === 'dag' ? 'natt' : 'dag';
-    try { localStorage.setItem('glimra-tema', root.dataset.theme); } catch {}
-    syncTheme();
-  }));
-
-  // Intro: lampan som tänds. Kort, hoppas över vid klick, tangent eller scroll.
-  if (root.classList.contains('intro-on')) {
-    const intro = document.querySelector('.intro');
-    try { sessionStorage.setItem('glimra-intro', '1'); } catch {}
-    const end = () => {
-      if (!root.classList.contains('intro-on')) return;
-      intro?.classList.add('done');
-      setTimeout(() => root.classList.remove('intro-on'), 420);
-      ['click', 'keydown', 'wheel', 'touchstart'].forEach((ev) => window.removeEventListener(ev, end));
-    };
-    if (!intro) root.classList.remove('intro-on');
-    ['click', 'keydown', 'wheel', 'touchstart'].forEach((ev) => window.addEventListener(ev, end, { passive: true }));
-    setTimeout(() => root.classList.remove('intro-on'), 2900);
-  }
   requestAnimationFrame(() => root.classList.add('loaded'));
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

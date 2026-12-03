@@ -46,7 +46,7 @@ const related = projects.filter((x) => p.projectSlugs.includes(x.slug));
   <section class="section">
     <div class="wrap split split--wide-text">
       <div class="split__body reveal">
-        <h2>{p.introTitle}</h2>
+        <h2 class="u">{p.introTitle}</h2>
         {p.intro.map((t, i) => <p class={i === 0 ? 'lead' : undefined}>{t}</p>)}
         <h3 style="margin-top:12px">{p.listTitle}</h3>
         <ul class="checklist">{p.list.map((l) => <li>{l}</li>)}</ul>

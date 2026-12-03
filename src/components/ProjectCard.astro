@@ -5,10 +5,10 @@ interface Props { p: Project }
 const { p } = Astro.props;
 ---
 <a class="project reveal" href={`/projekt/${p.slug}/`} data-cat={p.category}>
-  <img src={img(p.card)} alt={p.cardAlt} loading="lazy" width="768" height="1024" />
-  <div class="project__meta">
-    <span class="project__cat">{p.category}</span>
+  <span class="project__media"><img src={img(p.card)} alt={p.cardAlt} loading="lazy" width="768" height="1024" /></span>
+  <span class="project__meta">
+    <span class="project__cat">{p.category} · {p.place}</span>
     <span class="project__title">{p.title}</span>
-    <span class="project__place">{p.place} · {p.kicker}</span>
-  </div>
+    <span class="project__place">{p.kicker}</span>
+  </span>
 </a>
