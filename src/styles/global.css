@@ -220,8 +220,9 @@ h3 { font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.02em; }
 .story__stage { position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); display: grid; place-items: center; padding-block: var(--gutter); }
 .story__frame { position: relative; height: 100%; aspect-ratio: 3 / 4; max-width: 100%; overflow: hidden; background: #0b0a08; justify-self: end; }
 .story__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.story__frame .lit { filter: brightness(calc(0.06 + var(--d, 0) * 0.94)) saturate(calc(0.25 + var(--d, 0) * 0.85)) contrast(calc(1.15 - var(--d, 0) * 0.15)); will-change: filter; }
-.story__frame .warm { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 50% at 50% 60%, rgba(var(--glow), 0.26), transparent 70%); mix-blend-mode: screen; opacity: calc(var(--d, 0) * 0.8); pointer-events: none; }
+/* Släckt foto i botten, tänt foto ovanpå: dimmern tonar in det tända. Utan JavaScript visas det tända. */
+.story__frame .lit { opacity: 1; }
+.js .story__frame .lit { opacity: var(--d, 0); will-change: opacity; }
 .dimmer { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); display: grid; justify-items: center; gap: 12px; padding: 14px 10px; background: rgba(21, 19, 15, 0.8); border: 1px solid rgba(251, 232, 204, 0.25); color: #fbe8cc; font-family: var(--font-mono); }
 .dimmer__track { position: relative; width: 4px; height: 160px; background: rgba(251, 232, 204, 0.2); overflow: hidden; }
 .dimmer__fill { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--d, 0) * 100%); background: var(--accent); }
@@ -235,7 +236,6 @@ h3 { font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.02em; }
   .story__steps { padding-block: 10vh 30vh; gap: 50vh; position: relative; z-index: 1; }
   .story__step, .js .story__step { background: var(--surface); padding: 24px; border: 1px solid var(--text); opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .story__frame .lit { filter: none; } .story__frame .warm { opacity: 0.5; } }
 
 /* ---------- Tjänster som lista ---------- */
 .services { border-top: 1px solid var(--text); }
