@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /kontakt/tack/
+
+Sitemap: https://glimraljus.se/sitemap.xml

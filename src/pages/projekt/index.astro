@@ -19,13 +19,4 @@ const cats = ['Alla', ...new Set(projects.map((p) => p.category))];
     </div>
   </section>
   <CtaBand title="Har du ett projekt på gång?" />
-  <script>
-    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
-    buttons.forEach((b) => b.addEventListener('click', () => {
-      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      document.querySelectorAll<HTMLElement>('#projektlista .project').forEach((card) => {
-        card.hidden = b.dataset.filter !== 'Alla' && card.dataset.cat !== b.dataset.filter;
-      });
-    }));
-  </script>
 </Base>
