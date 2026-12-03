@@ -16,7 +16,7 @@ const { p } = Astro.props;
     <div class="wrap narrow">
       <img src={img(p.image)} alt={p.alt} style="border-radius:22px;max-height:640px;object-fit:cover;width:100%;margin-bottom:40px" />
       <div class="prose">{p.body.map((t) => <p>{t}</p>)}</div>
-      <p style="margin-top:32px"><a class="btn btn--dark" href="/kontakt/">Boka ljuskonsultation</a></p>
+      <p style="margin-top:32px"><a class="btn btn--primary" href="/kontakt/">Boka ljuskonsultation</a></p>
     </div>
   </article>
   <CtaBand />

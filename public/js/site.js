@@ -1,5 +1,93 @@
 // Glimra Ljusdesign – all JavaScript för sajten (ingen extern spårning).
 (() => {
+  const root = document.documentElement;
+
+  // Tänd/Släck – dag- och nattläge
+  const toggles = document.querySelectorAll('[data-theme-toggle]');
+  const meta = document.querySelector('meta[name=theme-color]');
+  const syncTheme = () => {
+    const day = root.dataset.theme === 'dag';
+    toggles.forEach((t) => {
+      t.setAttribute('aria-checked', String(day));
+      t.setAttribute('aria-label', day ? 'Släck ljuset – byt till nattläge' : 'Tänd ljuset – byt till dagläge');
+      const label = t.querySelector('.switch__label');
+      if (label) label.textContent = day ? 'Tänt' : 'Släckt';
+    });
+    if (meta) meta.setAttribute('content', day ? '#f3efe7' : '#0a0a0c');
+  };
+  syncTheme();
+  toggles.forEach((t) => t.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dag' ? 'natt' : 'dag';
+    try { localStorage.setItem('glimra-tema', root.dataset.theme); } catch {}
+    syncTheme();
+  }));
+
+  // Intro: lampan som tänds. Kort, hoppas över vid klick, tangent eller scroll.
+  if (root.classList.contains('intro-on')) {
+    const intro = document.querySelector('.intro');
+    try { sessionStorage.setItem('glimra-intro', '1'); } catch {}
+    const end = () => {
+      if (!root.classList.contains('intro-on')) return;
+      intro?.classList.add('done');
+      setTimeout(() => root.classList.remove('intro-on'), 420);
+      ['click', 'keydown', 'wheel', 'touchstart'].forEach((ev) => window.removeEventListener(ev, end));
+    };
+    if (!intro) root.classList.remove('intro-on');
+    ['click', 'keydown', 'wheel', 'touchstart'].forEach((ev) => window.addEventListener(ev, end, { passive: true }));
+    setTimeout(() => root.classList.remove('intro-on'), 2900);
+  }
+  requestAnimationFrame(() => root.classList.add('loaded'));
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Spotlight som följer muspekaren med mjuk fördröjning (lerp)
+  const spots = [...document.querySelectorAll('.spot')];
+  if (spots.length && matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
+    let tx = 0, ty = 0, x = 0, y = 0, active = null, raf = 0;
+    const tick = () => {
+      x += (tx - x) * 0.09;
+      y += (ty - y) * 0.09;
+      if (active) { active.style.setProperty('--x', x + 'px'); active.style.setProperty('--y', y + 'px'); }
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.4 ? requestAnimationFrame(tick) : 0;
+    };
+    window.addEventListener('pointermove', (e) => {
+      const el = e.target.closest ? e.target.closest('.spot') : null;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      if (el !== active) { active = el; x = e.clientX - r.left; y = e.clientY - r.top; }
+      tx = e.clientX - r.left; ty = e.clientY - r.top;
+      if (!raf) raf = requestAnimationFrame(tick);
+    }, { passive: true });
+  }
+
+  // Scrollytelling: dimmern följer scroll-positionen 0–100 %
+  const story = document.querySelector('[data-story]');
+  if (story) {
+    const frame = story.querySelector('.story__frame');
+    const value = story.querySelector('.dimmer__value');
+    const meter = story.querySelector('[role=meter]');
+    const steps = [...story.querySelectorAll('.story__step')];
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const r = story.getBoundingClientRect();
+      const total = r.height - window.innerHeight;
+      const p = Math.min(1, Math.max(0, -r.top / (total * 0.85)));
+      const eased = p * p * (3 - 2 * p);
+      frame.style.setProperty('--d', eased.toFixed(3));
+      const pct = Math.round(eased * 100);
+      value.textContent = pct + ' %';
+      meter?.setAttribute('aria-valuenow', String(pct));
+      const mid = window.innerHeight * 0.55;
+      steps.forEach((s) => { const b = s.getBoundingClientRect(); s.classList.toggle('active', b.top < mid && b.bottom > mid * 0.4); });
+    };
+    if (reduce) { frame.style.setProperty('--d', '1'); value.textContent = '100 %'; steps.forEach((s) => s.classList.add('active')); }
+    else {
+      window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    }
+  }
   // Mobilmeny
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.getElementById('huvudmeny');

@@ -3,7 +3,7 @@ import { testimonials } from '../data/site';
 interface Props { keys: (keyof typeof testimonials)[]; dark?: boolean; title?: string }
 const { keys, dark = false, title = 'Vad kunderna säger' } = Astro.props;
 ---
-<section class:list={['section', dark ? 'dark' : 'sand']}>
+<section class:list={['section', !dark && 'alt']}>
   <div class="wrap">
     <div class="section-head reveal">
       <p class="eyebrow">Omdömen</p>

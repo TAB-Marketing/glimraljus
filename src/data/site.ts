@@ -53,10 +53,18 @@ export type Service = {
 
 export const services: Service[] = [
   {
+    slug: 'utomhusbelysning',
+    title: 'Utomhusbelysning',
+    short: 'Trädgårdar, fasader, entréer och innergårdar. Tryggt, bländfritt och vackert året runt.',
+    price: 'Belysningsplan efter offert',
+    image: '2026/10/orgryte-3-scaled-1-768x1024.webp',
+    alt: 'Strålkastare med varmt ljus som lyser upp ett träd med röda höstfärger.',
+  },
+  {
     slug: 'ljusradgivning',
     title: 'Ljusrådgivning',
     short: 'Bolla idéer med en ljusdesigner – på plats med provarmaturer eller online utifrån bilder och ritningar.',
-    price: 'Från 3 000 kr på plats · 2 500 kr online',
+    price: 'Från 3 000 kr · online 2 500 kr',
     image: '2026/10/tjanster-ljusradgivning-provbelysning.webp',
     alt: 'Ljusdesigner som provbelyser med en ledlist och visar hur ljuset kan se ut.',
   },
@@ -64,17 +72,9 @@ export const services: Service[] = [
     slug: 'inomhusbelysning',
     title: 'Inomhusbelysning',
     short: 'Belysningsplanering för hem, kontor, butiker, caféer och restauranger – inför renovering eller nybygge.',
-    price: 'Belysningsplan – pris efter omfattning',
+    price: 'Belysningsplan efter offert',
     image: '2026/11/bokhylla-belysning-vardagsrum.jpg',
     alt: 'Belysning integrerad i bokhylla i ett vardagsrum med varm färgtemperatur.',
-  },
-  {
-    slug: 'utomhusbelysning',
-    title: 'Utomhusbelysning',
-    short: 'Trädgårdar, fasader, entréer och innergårdar. Tryggt, bländfritt och vackert året runt.',
-    price: 'Belysningsplan – pris efter omfattning',
-    image: '2026/10/orgryte-3-scaled-1-768x1024.webp',
-    alt: 'Strålkastare med varmt ljus som lyser upp ett träd med röda höstfärger.',
   },
 ];
 
