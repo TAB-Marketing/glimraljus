@@ -1,0 +1,228 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import SpotLayers from '../components/SpotLayers.astro';
+import HeroSketch from '../components/HeroSketch.astro';
+import { services, projects, process, testimonials, img, pressPdf } from '../data/site';
+
+const featured = ['tradgard-naset-i-goteborg', 'tradgard-orgryte-i-goteborg', 'brf-ojersjo-partille', 'bakat-frolunda-torg', 'interiorbelysning-villa-vassingso-i-onsala']
+  .map((s) => projects.find((p) => p.slug === s)!)
+  .filter(Boolean);
+---
+<Base
+  title="Ljusdesigner i Göteborg – trädgård, fasad och hem | Glimra Ljusdesign"
+  description="Glimra Ljusdesign skapar skräddarsydd belysning för trädgårdar, fasader, hem och företag i Göteborg och Västsverige. Ljusrådgivning från 3 000 kr – boka ett kostnadsfritt telefonmöte."
+  image="2026/10/Dragarbild-scaled-1.webp"
+  imageAlt="Trädgård i blå timmen där terrasser av corten, perenner och träd lyses upp av varmt ljus."
+>
+  <!-- Intro: en lampa sänks ner och tänder logotypen. Visas en gång per besök, hoppas över vid klick/tangent/scroll. -->
+  <div class="intro">
+    <div class="intro__cone" aria-hidden="true"></div>
+    <div class="intro__lamp" aria-hidden="true">
+      <span class="intro__cord"></span><span class="intro__shade"></span><span class="intro__bulb"></span>
+    </div>
+    <img class="intro__logo" src={img('2026/10/glimra-ljusdesign-logga.webp')} alt="" width="380" height="127" />
+    <button class="intro__skip" type="button">Hoppa över</button>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero spot" aria-labelledby="hero-rubrik">
+    <div class="hero__media">
+      <img
+        class="night"
+        src={img('2026/10/Dragarbild-scaled-1-1536x1152.webp')}
+        srcset={`${img('2026/10/Dragarbild-scaled-1-768x576.webp')} 768w, ${img('2026/10/Dragarbild-scaled-1-1024x768.webp')} 1024w, ${img('2026/10/Dragarbild-scaled-1-1536x1152.webp')} 1536w, ${img('2026/10/Dragarbild-scaled-1-2048x1536.webp')} 2048w`}
+        sizes="100vw"
+        alt="Trädgård i blå timmen där terrasser av corten, perenner och träd lyses upp av varmt ljus."
+        fetchpriority="high"
+        width="2560"
+        height="1920"
+      />
+      <div class="day"><HeroSketch /></div>
+    </div>
+    <SpotLayers variant="tradgard" />
+    <div class="wrap hero__content">
+      <p class="eyebrow">Ljusdesign · Göteborg & Västsverige</p>
+      <h1 id="hero-rubrik">Låt trädgården <em>glimra</em> när mörkret faller</h1>
+      <p class="lead">
+        Arkitektonisk ljusdesign för trädgård, fasad och utemiljö – och för hemmet inomhus. Av ljusdesignern
+        Kristina Karlberg, med provbelysning på plats innan något installeras.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="/kontakt/">Boka ljusrådgivning <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="/projekt/">Se projekten</a>
+      </div>
+    </div>
+    <p class="hero__caption" aria-hidden="true">Trädgårdsbelysning · Glimra Ljusdesign</p>
+  </section>
+
+  <!-- FILOSOFI -->
+  <section class="section spot" aria-labelledby="filosofi">
+    <SpotLayers variant="fasad" />
+    <div class="wrap statement-grid">
+      <div class="reveal">
+        <p class="eyebrow" id="filosofi">Mindre armaturer, mer känsla</p>
+        <p class="statement">
+          Oftast behövs inte mängder med strålkastare. Det är <em>ett träd, ett berg eller en stenmur</em> som lyfts fram med rätt ljus.
+        </p>
+      </div>
+      <ul class="spec reveal" aria-label="Det Glimra alltid tänker på">
+        <li><span>Bländning</span><span>Armaturer som inte bländar</span></li>
+        <li><span>Färg</span><span>Rätt färgtemperatur och hög färgåtergivning</span></li>
+        <li><span>Rum</span><span>Placeringar som skapar djup</span></li>
+        <li><span>Klimat</span><span>Armaturer som tål kustklimat</span></li>
+        <li><span>Natur</span><span>Hänsyn till insekter och nattdjur</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SCROLLYTELLING: dimmern -->
+  <section class="story" data-story aria-labelledby="story-rubrik">
+    <div class="wrap story__grid">
+      <div class="story__steps">
+        <div class="story__step">
+          <p class="eyebrow">Projekt · Askim, Göteborg</p>
+          <h2 id="story-rubrik" class="sr-only">Fasadbelysning i Askim, steg för steg</h2>
+          <h3>Dold i mörkret</h3>
+          <p class="muted">Den här villan i New England-stil låg dold i mörkret under kvällstid. Scrolla för att vrida upp dimmern.</p>
+        </div>
+        <div class="story__step">
+          <p class="index">01</p>
+          <h3>Provbelysning tillsammans med kunden</h3>
+          <p class="muted">Vi provbelyste på plats för att hitta rätt stil och placeringar på fasadarmaturerna. Valet blev lyktor med dimbara ljuskällor i varm färgtemperatur – en ljussättning som passar husets karaktär.</p>
+        </div>
+        <div class="story__step">
+          <p class="index">02</p>
+          <h3>Växter som leder fram till entrén</h3>
+          <p class="muted">Fasadbelysningen kompletterades med ljus på utvalda växter och träd. Entrén blir mer välkomnande och synlig, och gångstigen känns tryggare kvällstid.</p>
+          <p><a class="link-arrow" href="/projekt/fasadbelysning-askim-i-goteborg/">Se hela projektet <span aria-hidden="true">→</span></a></p>
+        </div>
+      </div>
+      <div class="story__stage">
+        <div class="story__frame">
+          <img class="lit" src={img('2026/10/Fasadbelysning-Askim-scaled-1-1152x1536.jpg')} srcset={`${img('2026/10/Fasadbelysning-Askim-scaled-1-768x1024.jpg')} 768w, ${img('2026/10/Fasadbelysning-Askim-scaled-1-1152x1536.jpg')} 1152w, ${img('2026/10/Fasadbelysning-Askim-scaled-1-1536x2048.jpg')} 1536w`} sizes="(max-width: 900px) 100vw, 50vw" alt="Villa i New England-stil med varma fasadlyktor och upplysta växter vid entrén." loading="lazy" decoding="async" width="1920" height="2560" />
+          <div class="warm" aria-hidden="true"></div>
+          <div class="dimmer" role="meter" aria-label="Dimmer" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="dimmer__value" aria-hidden="true">0 %</span>
+            <span class="dimmer__track" aria-hidden="true"><span class="dimmer__fill"></span></span>
+            <span class="dimmer__label" aria-hidden="true">Dimmer</span>
+          </div>
+          <div class="story__meta" aria-hidden="true"><span>Fasadbelysning, Askim</span><span>Installation: Liljebergs El</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TJÄNSTER -->
+  <section class="section" aria-labelledby="tjanster">
+    <div class="wrap">
+      <div class="section-head section-head--split reveal">
+        <div>
+          <p class="eyebrow">Tjänster</p>
+          <h2 id="tjanster">Rätt ljus från början – <em>utan dyra felköp</em></h2>
+        </div>
+        <a class="link-arrow" href="/faq/">Vanliga frågor <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="services">
+        {services.map((s, i) => (
+          <a class="service reveal" href={`/tjanster/${s.slug}/`}>
+            <span class="index">0{i + 1}</span>
+            <span class="service__title">{s.title}</span>
+            <p class="service__text">{s.short}</p>
+            <span class="service__price">{s.price}</span>
+            <span class="service__arrow" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJEKT -->
+  <section class="section alt" aria-labelledby="projekt">
+    <div class="wrap">
+      <div class="section-head section-head--split reveal">
+        <div>
+          <p class="eyebrow">Projekt</p>
+          <h2 id="projekt">Platser som fått <em>nytt liv</em> efter skymningen</h2>
+        </div>
+        <a class="link-arrow" href="/projekt/">Alla projekt <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="projects projects--editorial">
+        {featured.map((p) => <ProjectCard p={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section spot" aria-labelledby="process">
+    <SpotLayers variant="fasad" />
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Så går det till</p>
+        <h2 id="process">Från första samtal till <em>färdig ljussättning</em></h2>
+      </div>
+      <ol class="steps">
+        {process.map((s) => <li class="reveal"><h3>{s.title}</h3><p>{s.text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <!-- OM -->
+  <section class="section alt" aria-labelledby="om">
+    <div class="wrap split">
+      <figure class="portrait reveal" style="margin:0">
+        <img src={img('2026/10/ljusdesigner-kristina-karlberg-hosttrad-683x1024.webp')} alt="Ljusdesigner Kristina Karlberg vid ett ljussatt höstträd." loading="lazy" width="683" height="1024" />
+        <figcaption>Kristina Karlberg, ljusdesigner och utbildad ljustekniker</figcaption>
+      </figure>
+      <div class="split__body reveal">
+        <p class="eyebrow">Om Glimra</p>
+        <h2 id="om">”Människor ska kunna njuta av <em>vackert ljus</em> i sin vardag”</h2>
+        <p class="lead">
+          Glimra Ljusdesign drivs av Kristina Karlberg i Nya Varvet, Göteborg. Hon kombinerar konstnärligt uttryck
+          med tekniska lösningar och samarbetar med elektriker, arkitekter, snickare och trädgårdsmästare.
+        </p>
+        <p class="muted">
+          Inte knuten till någon leverantör – armaturerna väljs efter vad som passar platsen. Uppdrag oftast inom
+          cirka 10 mil från Göteborg.
+        </p>
+        <a class="btn btn--ghost" href="/om-glimra-ljusdesign-i-goteborg/">Mer om Kristina</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- OMDÖMEN -->
+  <section class="section" aria-labelledby="omdomen">
+    <div class="wrap">
+      <h2 id="omdomen" class="sr-only">Vad kunderna säger</h2>
+      <figure class="quote quote--big reveal">
+        <blockquote>{testimonials.maja.quote}</blockquote>
+        <figcaption>{testimonials.maja.name}</figcaption>
+      </figure>
+      <div class="quotes" style="margin-top:clamp(56px,8vw,112px)">
+        {(['ellinor', 'anders', 'mia'] as const).map((k) => (
+          <figure class="quote reveal">
+            <blockquote>{testimonials[k].quote}</blockquote>
+            <figcaption>{testimonials[k].name}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESS -->
+  <section class="section--tight" aria-label="I media">
+    <div class="wrap">
+      <div class="press reveal">
+        <span class="press__label">Reportage i</span>
+        <div>
+          <p class="press__name">Allt om trädgård</p>
+          <p class="muted" style="margin:6px 0 0">Om färgtemperatur, spridningsvinklar och färgåtergivning – och om att ljussätta med hänsyn till insekter och nattlevande djur.</p>
+        </div>
+        <a class="link-arrow" href={pressPdf} target="_blank" rel="noopener">Läs reportaget (PDF) <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

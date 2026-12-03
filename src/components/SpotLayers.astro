@@ -1,0 +1,47 @@
+---
+// Dekorativa lager för spotlight-effekten: varm ljuskägla + dolda ritningslinjer.
+// Allt innehåll i sektionen är läsbart utan spotlighten; detta är bara textur.
+interface Props { variant?: 'fasad' | 'tradgard' }
+const { variant = 'fasad' } = Astro.props;
+const id = `rutnat-${variant}`;
+---
+<div class="spot__glow" aria-hidden="true"></div>
+<div class="spot__lines" aria-hidden="true">
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.1">
+    <defs>
+      <pattern id={id} width="40" height="40" patternUnits="userSpaceOnUse">
+        <path d="M40 0H0V40" stroke-width="0.6" opacity="0.6" />
+      </pattern>
+    </defs>
+    <rect width="1600" height="900" fill={`url(#${id})`} stroke="none" />
+    {variant === 'fasad' ? (
+      <g>
+        <path d="M980 700V420L1160 300L1340 420V700Z" />
+        <path d="M1030 700V560H1090V700M1200 470H1270V540H1200ZM1040 450H1110V520H1040Z" />
+        <path d="M940 700H1400" stroke-width="1.2" />
+        <path d="M1160 300V250M1160 250L1120 270M1160 250L1200 270" stroke-dasharray="4 6" />
+        <path d="M1060 700L990 560M1060 700L1130 560" stroke-dasharray="3 5" />
+        <path d="M1310 700L1270 600M1310 700L1350 600" stroke-dasharray="3 5" />
+        <circle cx="1060" cy="700" r="6" /><circle cx="1310" cy="700" r="6" />
+        <path d="M980 740H1340M980 734V746M1340 734V746" />
+        <text x="1120" y="764" fill="currentColor" stroke="none" font-size="13" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="2">FASAD MOT GATA</text>
+        <text x="1140" y="540" fill="currentColor" stroke="none" font-size="12" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="1.5">SPRIDNINGSVINKEL</text>
+        <text x="900" y="400" fill="currentColor" stroke="none" font-size="12" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="1.5">VARM FÄRGTEMPERATUR</text>
+        <path d="M900 410L1030 455" stroke-dasharray="2 4" />
+      </g>
+    ) : (
+      <g>
+        <path d="M200 720C320 640 420 660 520 600S720 520 820 560" />
+        <circle cx="300" cy="520" r="90" /><circle cx="300" cy="520" r="40" stroke-dasharray="3 5" />
+        <path d="M300 720V610" stroke-width="1.2" />
+        <path d="M240 720L300 560L360 720" stroke-dasharray="3 5" />
+        <circle cx="300" cy="720" r="6" />
+        <path d="M560 740H880M600 700V740M680 700V740M760 700V740M840 700V740" />
+        <circle cx="600" cy="700" r="4" /><circle cx="680" cy="700" r="4" /><circle cx="760" cy="700" r="4" /><circle cx="840" cy="700" r="4" />
+        <text x="410" y="470" fill="currentColor" stroke="none" font-size="12" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="1.5">UPPLJUS TRÄD</text>
+        <text x="600" y="770" fill="currentColor" stroke="none" font-size="12" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="1.5">POLLARE LÄNGS GÅNG</text>
+        <text x="180" y="770" fill="currentColor" stroke="none" font-size="12" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="1.5">BLÄNDFRITT</text>
+      </g>
+    )}
+  </svg>
+</div>

@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { faq } from '../data/site';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base title="Vanliga frågor om ljusdesign | Glimra Ljusdesign" description="Svar på vanliga frågor om ljusrådgivning, belysningsplan, priser, områden och skillnaden mellan ljusdesigner och elektriker." schema={schema}>
+  <PageHero eyebrow="Frågor & svar" title="Vanliga frågor" lead="Hittar du inte svaret? Ring 073-776 19 22 eller mejla kristina@glimraljus.se." />
+  <section class="section">
+    <div class="wrap narrow">
+      <div class="faq">
+        {faq.map((f, i) => (
+          <details open={i === 0}>
+            <summary>{f.q}</summary>
+            <div class="answer"><p>{f.a}</p></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
