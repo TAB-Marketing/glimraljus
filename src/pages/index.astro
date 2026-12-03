@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import SpotLayers from '../components/SpotLayers.astro';
+import HeroSketch from '../components/HeroSketch.astro';
 import { services, projects, process, testimonials, img, pressPdf } from '../data/site';
 
 const featured = ['tradgard-naset-i-goteborg', 'tradgard-orgryte-i-goteborg', 'brf-ojersjo-partille', 'bakat-frolunda-torg', 'interiorbelysning-villa-vassingso-i-onsala']
@@ -30,19 +31,15 @@ const featured = ['tradgard-naset-i-goteborg', 'tradgard-orgryte-i-goteborg', 'b
     <div class="hero__media">
       <img
         class="night"
-        src={img('2026/10/Dragarbild-scaled-1.webp')}
+        src={img('2026/10/Dragarbild-scaled-1-1536x1152.webp')}
+        srcset={`${img('2026/10/Dragarbild-scaled-1-768x576.webp')} 768w, ${img('2026/10/Dragarbild-scaled-1-1024x768.webp')} 1024w, ${img('2026/10/Dragarbild-scaled-1-1536x1152.webp')} 1536w, ${img('2026/10/Dragarbild-scaled-1-2048x1536.webp')} 2048w`}
+        sizes="100vw"
         alt="Trädgård i blå timmen där terrasser av corten, perenner och träd lyses upp av varmt ljus."
         fetchpriority="high"
         width="2560"
         height="1920"
       />
-      <img
-        class="day"
-        src={img('2026/10/belysningsplanering-fasad-ritning.webp')}
-        alt="Belysningsplan i form av en fasadritning med placeringar av armaturer."
-        loading="lazy"
-        decoding="async"
-      />
+      <div class="day"><HeroSketch /></div>
     </div>
     <SpotLayers variant="tradgard" />
     <div class="wrap hero__content">
@@ -104,7 +101,7 @@ const featured = ['tradgard-naset-i-goteborg', 'tradgard-orgryte-i-goteborg', 'b
       </div>
       <div class="story__stage">
         <div class="story__frame">
-          <img class="lit" src={img('2026/10/Fasadbelysning-Askim-scaled-1.jpg')} alt="Villa i New England-stil med varma fasadlyktor och upplysta växter vid entrén." loading="lazy" decoding="async" width="1920" height="2560" />
+          <img class="lit" src={img('2026/10/Fasadbelysning-Askim-scaled-1-1152x1536.jpg')} srcset={`${img('2026/10/Fasadbelysning-Askim-scaled-1-768x1024.jpg')} 768w, ${img('2026/10/Fasadbelysning-Askim-scaled-1-1152x1536.jpg')} 1152w, ${img('2026/10/Fasadbelysning-Askim-scaled-1-1536x2048.jpg')} 1536w`} sizes="(max-width: 900px) 100vw, 50vw" alt="Villa i New England-stil med varma fasadlyktor och upplysta växter vid entrén." loading="lazy" decoding="async" width="1920" height="2560" />
           <div class="warm" aria-hidden="true"></div>
           <div class="dimmer" role="meter" aria-label="Dimmer" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
             <span class="dimmer__value" aria-hidden="true">0 %</span>
@@ -135,7 +132,6 @@ const featured = ['tradgard-naset-i-goteborg', 'tradgard-orgryte-i-goteborg', 'b
             <p class="service__text">{s.short}</p>
             <span class="service__price">{s.price}</span>
             <span class="service__arrow" aria-hidden="true">→</span>
-            <img class="service__thumb" src={img(s.image)} alt="" loading="lazy" decoding="async" />
           </a>
         ))}
       </div>
