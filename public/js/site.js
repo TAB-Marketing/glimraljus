@@ -6,24 +6,16 @@
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Spotlight som följer muspekaren med mjuk fördröjning (lerp)
-  const spots = [...document.querySelectorAll('.spot')];
-  if (spots.length && matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
-    let tx = 0, ty = 0, x = 0, y = 0, active = null, raf = 0;
-    const tick = () => {
-      x += (tx - x) * 0.09;
-      y += (ty - y) * 0.09;
-      if (active) { active.style.setProperty('--x', x + 'px'); active.style.setProperty('--y', y + 'px'); }
-      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.4 ? requestAnimationFrame(tick) : 0;
-    };
-    window.addEventListener('pointermove', (e) => {
-      const el = e.target.closest ? e.target.closest('.spot') : null;
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      if (el !== active) { active = el; x = e.clientX - r.left; y = e.clientY - r.top; }
-      tx = e.clientX - r.left; ty = e.clientY - r.top;
-      if (!raf) raf = requestAnimationFrame(tick);
-    }, { passive: true });
+  // Startsidan: menyn är genomskinlig över hero-fotot och fylls när man scrollat förbi det
+  const header = document.querySelector('.site-header[data-overlay]');
+  const hero = document.querySelector('.hero');
+  if (header && hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(
+      ([entry]) => header.classList.toggle('is-solid', !entry.isIntersecting),
+      { rootMargin: `-${header.offsetHeight + 8}px 0px 0px 0px` },
+    ).observe(hero);
+  } else if (header) {
+    header.classList.add('is-solid');
   }
 
   // Scrollytelling: dimmern följer scroll-positionen 0–100 %

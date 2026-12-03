@@ -1,11 +1,13 @@
 ---
 import { nav, contact, img } from '../data/site';
+interface Props { overlay?: boolean }
+const { overlay = false } = Astro.props;
 const path = Astro.url.pathname;
 const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href));
 ---
-<header class="site-header">
+<header class:list={['site-header', overlay && 'site-header--overlay']} data-overlay={overlay ? '' : undefined}>
   <div class="wrap bar">
-    <a class="brand" href="/" aria-label="Glimra Ljusdesign – till startsidan">
+    <a class="brand" href="/" aria-label="Glimra Ljusdesign, till startsidan">
       <img src={img('2026/10/glimra-ljusdesign-logga.webp')} alt="Glimra Ljusdesign" width="114" height="38" />
     </a>
     <nav class="nav" id="huvudmeny" aria-label="Huvudmeny">
@@ -29,7 +31,7 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
       </div>
     </nav>
     <div class="header-cta">
-      <a class="btn btn--primary" href="/kontakt/">Boka rådgivning</a>
+      <a class="btn" href="/kontakt/">Boka rådgivning</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="huvudmeny">Meny</button>
     </div>
   </div>

@@ -28,5 +28,5 @@ bun run check    # astro check + tsc
 
 ## Ändra innehåll eller funktioner
 
-- Tema (Tänd/Släck), intro, spotlight och dimmer: `public/js/site.js` + `src/styles/global.css`.
+- Meny över hero, dimmer, filter och formulär: `public/js/site.js` + `src/styles/global.css`.
 - Ändras det inline-skriptet i `src/layouts/Base.astro` måste dess sha256-hash uppdateras i CSP:n i `vercel.json`.

@@ -1,21 +1,19 @@
 ---
 import { contact } from '../data/site';
-import SpotLayers from './SpotLayers.astro';
 interface Props { title?: string; text?: string }
 const {
   title = 'Låt oss lysa upp ditt nästa projekt',
   text = 'Inget projekt är för litet eller för stort. Börja med ett kostnadsfritt telefonmöte, så berättar Kristina hur hon kan hjälpa dig.',
 } = Astro.props;
 ---
-<section class="section cta-band dark spot">
-  <SpotLayers variant="fasad" />
+<section class="section cta-band">
   <div class="wrap">
     <div class="reveal">
       <p class="eyebrow">Kostnadsfritt telefonmöte</p>
-      <h2 class="u" set:html={title} />
-      <p class="lead" style="margin-top:18px">{text}</p>
+      <h2 set:html={title} />
     </div>
     <div class="cta-band__actions reveal">
+      <p class="lead" style="margin:0">{text}</p>
       <a class="btn btn--primary" href="/kontakt/">Boka ljusrådgivning <span class="arrow" aria-hidden="true">→</span></a>
       <div class="cta-band__contact">
         <a href={contact.phoneHref}>{contact.phone}</a>
