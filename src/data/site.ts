@@ -34,7 +34,7 @@ export const nav = [
   },
   { label: 'Projekt', href: '/projekt/' },
   { label: 'Guider', href: '/guider/' },
-  { label: 'Om Kristina', href: '/om-glimra-ljusdesign-i-goteborg/' },
+  { label: 'Om mig', href: '/om-glimra-ljusdesign-i-goteborg/' },
   { label: 'Kontakt', href: '/kontakt/' },
 ];
 
@@ -62,7 +62,7 @@ export const services: Service[] = [
   {
     slug: 'ljusradgivning',
     title: 'Ljusrådgivning',
-    short: 'Bolla idéer med en ljusdesigner – på plats med provarmaturer eller online utifrån bilder och ritningar.',
+    short: 'Bolla idéer med mig, på plats med provarmaturer eller online utifrån bilder och ritningar.',
     price: 'Från 3 000 kr · online 2 500 kr',
     image: '2026/10/tjanster-ljusradgivning-provbelysning.webp',
     alt: 'Ljusdesigner som provbelyser med en ledlist och visar hur ljuset kan se ut.',
@@ -142,11 +142,11 @@ export const projects: Project[] = [
     card: '2026/11/inredning-belysning-vardagsrum-812x1024.jpg',
     cardAlt: 'Vardagsrum med ryggåstak och strålkastare som går att reglera i tre steg.',
     seoTitle: 'Interiörbelysning, Villa Vässingsö i Onsala',
-    lead: 'I detta projekt har vi varit med från byggstart och genom en nära dialog med kunden tagit fram en skräddarsydd belysningsplan efter familjens behov.',
+    lead: 'I det här projektet har jag varit med från byggstart och genom en nära dialog med kunden tagit fram en skräddarsydd belysningsplan efter familjens behov.',
     body: [
       'För funktionsbelysning i exempelvis badrum, hall, tvättstuga och grovkök har spotlights med invisible black-funktion använts. Det är ljuset som får tala, medan själva ljuskällan i spotlighten syns så lite som möjligt och ger en behaglig och bländfri miljö.',
       'Eftersom den exakta möbleringen och tavelplaceringar inte var helt klara under planeringsstadiet, föll valet på flexibla strålkastare som också passar utmärkt till husets ryggåstak i vardagsrum och kök. Strålkastarna kan fällas ut helt för att exempelvis belysa tavlor, ställas in halv infällt eller skjutas in helt så att de fungerar som diskreta spotlights direkt i taket. Det ger kunden full frihet att ändra om i hemmet både nu och i framtiden.',
-      'Genomgående i hela huset har vi arbetat med ett varmt ljus med hög färgåtergivning, som gör materialvalen rättvisa och skapar en inbjudande stämning.',
+      'Genomgående i hela huset har jag arbetat med ett varmt ljus med hög färgåtergivning, som gör materialvalen rättvisa och skapar en inbjudande stämning.',
     ],
     credits: [
       { label: 'Ljusdesign', value: 'Glimra Ljusdesign' },
@@ -180,7 +180,7 @@ export const projects: Project[] = [
     lead: 'En sagoträdgård som förtjänar att synas och få liv även när det är mörkt ute.',
     body: [
       'Ljussättningen skapar siktlinjer inifrån rummen i huset. Trädgården blir en magisk plats att gå ut och njuta av även när skymningen har fallit. Ljusdesignen har utgått från att framhäva de speciella smultronställena i utemiljön.',
-      'Vi har arbetat med olika färgtemperaturer och placeringar på strålkastare för att lyfta fram speciella objekt och vintergrön växtlighet. Som alltid är fokus på bländfritt ljus, behagliga ljusstyrkor och ljusstyrning som anpassas till användning av trädgården.',
+      'Jag har arbetat med olika färgtemperaturer och placeringar på strålkastare för att lyfta fram speciella objekt och vintergrön växtlighet. Som alltid är fokus på bländfritt ljus, behagliga ljusstyrkor och ljusstyrning som anpassas till användning av trädgården.',
     ],
     credits: [
       { label: 'Ljusdesign', value: 'Glimra Ljusdesign' },
@@ -206,7 +206,7 @@ export const projects: Project[] = [
     seoTitle: 'Belysning för café & bageri på Frölunda torg',
     lead: 'Funktions- och dekorationsbelysning för att lyfta fram bagerivarorna i butiken, skapa bättre arbetsljus för personalen och trevlig belysning för fikande kunder.',
     body: [
-      'Här har vi arbetat med ljuskällor och strålkastare som har väldigt hög färgåtergivning. Bullar, bröd och andra bakverk ska synas med sina rätta färger och former.',
+      'Här har jag arbetat med ljuskällor och strålkastare som har väldigt hög färgåtergivning. Bullar, bröd och andra bakverk ska synas med sina rätta färger och former.',
       'Placeringar av armaturer och riktning av strålkastare har varit viktiga moment, för att undvika bländning. Ljussättningen ska också underlätta för kunden att hitta rätt bland varorna.',
     ],
     credits: [
@@ -263,7 +263,7 @@ export const projects: Project[] = [
     seoTitle: 'Fasadbelysning i Askim, Göteborg',
     lead: 'Den här villan i New England-stil låg dold i mörkret under kvällstid.',
     body: [
-      'Tillsammans med kunden gjorde vi en provbelysning för att hitta fram till rätt stil och placeringar på fasadarmaturer. Valet blev lyktbelysning med dimbara ljuskällor som har varm färgtemperatur. Den typen av ljussättning ger fin stämning och passar till husets karaktär.',
+      'Tillsammans med kunden gjorde jag en provbelysning för att hitta fram till rätt stil och placeringar på fasadarmaturer. Valet blev lyktbelysning med dimbara ljuskällor som har varm färgtemperatur. Den typen av ljussättning ger fin stämning och passar till husets karaktär.',
       'För att göra entrén mer välkomnande och synlig kompletterades fasadbelysningen med ljussättning av utvalda växter och träd. Även dessa strålkastare har varm och dimbar belysning. Den nya belysningen ger också ökad synbarhet på gångstigen och gör att entrén till villan känns tryggare kvällstid.',
     ],
     credits: [
@@ -335,11 +335,11 @@ export const guides: Guide[] = [
     projects: ['tradgard-orgryte-i-goteborg', 'tradgard-naset-i-goteborg'],
     date: '2026-12-03',
     sections: [
-      { h: 'Börja med utsikten inifrån', p: ['Titta ut från rummen där du sitter på kvällarna. I stället för att möta mörker kan du få en vacker tavla som följer årstiderna, med allt från sprakande höstfärger till vintergrön växtlighet. Därför planerar vi ljuset från både inne och ute.'] },
+      { h: 'Börja med utsikten inifrån', p: ['Titta ut från rummen där du sitter på kvällarna. I stället för att möta mörker kan du få en vacker tavla som följer årstiderna, med allt från sprakande höstfärger till vintergrön växtlighet. Därför planerar jag ljuset från både inne och ute.'] },
       { h: 'Låt ljuset ta fram något, inte lysa upp allt', p: ['Välj några få saker som får stå i centrum, till exempel ett träd, en stenmur eller en staty. Ljus på olika höjder och avstånd skapar djup i utemiljön.'] },
       { h: 'Undvik bländning, välj varmt ljus', p: ['Armaturerna ska placeras och riktas så att ljuskällan inte syns. Färgtemperatur och färgåtergivning påverkar hur växter och material upplevs, och varmt ljus med hög färgåtergivning ger oftast ett mer inbjudande resultat.'] },
       { h: 'Tänk på trygghet, klimat och djur', p: ['Gångstigar och trappor behöver ljus för att det ska kännas tryggt och för att ingen ska snubbla. Nära kusten måste armaturerna tåla tuffa väderförhållanden. Ljussätt också med hänsyn till insekter och nattlevande djur.'] },
-      { h: 'Provbelys innan du köper', p: ['Placeringar och ljusstyrka är lättare att bedöma på plats i mörkret än på en ritning. Därför provbelyser vi med provarmaturer innan något installeras, och det minskar risken för felköp.'] },
+      { h: 'Provbelys innan du köper', p: ['Placeringar och ljusstyrka är lättare att bedöma på plats i mörkret än på en ritning. Därför provbelyser jag med provarmaturer innan något installeras, och det minskar risken för felköp.'] },
     ],
   },
   {
@@ -356,7 +356,7 @@ export const guides: Guide[] = [
       { h: 'Välj stil efter husets karaktär', p: ['Armaturerna på fasaden syns även på dagen, så de ska passa husets uttryck. På en villa i New England-stil blev valet lyktor.'] },
       { h: 'Dimbart och varmt', p: ['Dimbara ljuskällor med varm färgtemperatur ger en fin stämning och gör att du kan anpassa ljuset efter kväll, årstid och tillfälle.'] },
       { h: 'Led fram med växter och träd', p: ['Ljus på utvalda växter och träd gör entrén mer synlig och välkomnande. Samtidigt blir gångstigen lättare att se, och det känns tryggare att komma hem på kvällen.'] },
-      { h: 'Gemensamma utemiljöer', p: ['För bostadsrättsföreningar handlar det ofta om tryggheten. Mörka innergårdar kan göra att boende snubblar eller inte ser sittbänkar. I BRF Öjersjö lyfte vi i stället fram växtligheten som redan fanns, utan nya lyktstolpar eller fler pollare.'] },
+      { h: 'Gemensamma utemiljöer', p: ['För bostadsrättsföreningar handlar det ofta om tryggheten. Mörka innergårdar kan göra att boende snubblar eller inte ser sittbänkar. I BRF Öjersjö lyfte jag i stället fram växtligheten som redan fanns, utan nya lyktstolpar eller fler pollare.'] },
     ],
   },
   {
@@ -381,35 +381,35 @@ export const guides: Guide[] = [
 export const faq = [
   {
     q: 'Vilka tjänster erbjuder ni?',
-    a: 'Glimra Ljusdesign erbjuder professionell ljusplanering med belysningsförslag för både inomhus- och utomhusmiljöer. Vi ger också ljusrådgivning på plats eller online. Vid behov kan vi även göra provbelysningar på plats för att kunden ska få en realistisk uppfattning om hur slutresultatet blir. Ljus handlar mycket om upplevelse!',
+    a: 'Jag erbjuder professionell ljusplanering med belysningsförslag för både inomhus- och utomhusmiljöer. Jag ger också ljusrådgivning på plats eller online. Vid behov kan jag även göra provbelysningar på plats för att kunden ska få en realistisk uppfattning om hur slutresultatet blir. Ljus handlar mycket om upplevelse!',
   },
   {
     q: 'Arbetar ni både med privata och kommersiella kunder?',
-    a: 'Ja, vi jobbar med allt från ljusrådgivning och belysningsplanering för lägenheter, villor och trädgårdar – till miljöer som bostadsrättsföreningar, butiker, caféer, restauranger eller kontor. Vi gör också utomhusuppdrag för exempelvis innergårdar, gångstråk och parker.',
+    a: 'Ja, jag jobbar med allt från ljusrådgivning och belysningsplanering för lägenheter, villor och trädgårdar till miljöer som bostadsrättsföreningar, butiker, caféer, restauranger eller kontor. Jag gör också utomhusuppdrag för exempelvis innergårdar, gångstråk och parker.',
   },
   {
     q: 'Vilka områden jobbar ni i?',
-    a: 'Vi är baserade i Nya Varvet i Göteborg och arbetar oftast inom cirka 10 mil från Göteborgsregionen. Exempel på platser där vi utfört uppdrag är Kungsbacka, Kullavik, Särö, Hovås, Askim, Västra Frölunda, Göteborg, Örgryte, Torslanda, Kungälv, Ale, Stenungsund, Lerum, Mölnlycke, Kinna, Varberg och Partille. Finns du längre bort och har ett spännande projekt så tveka inte att höra av dig – vi brukar hitta en lösning.',
+    a: 'Jag utgår från Nya Varvet i Göteborg och arbetar oftast inom cirka 10 mil från Göteborgsregionen. Exempel på platser där jag har utfört uppdrag är Kungsbacka, Kullavik, Särö, Hovås, Askim, Västra Frölunda, Göteborg, Örgryte, Torslanda, Kungälv, Ale, Stenungsund, Lerum, Mölnlycke, Kinna, Varberg och Partille. Finns du längre bort och har ett spännande projekt så tveka inte att höra av dig. Det brukar gå att hitta en lösning.',
   },
   {
     q: 'Hur går processen till för att anlita er för ett belysningsförslag?',
-    a: 'Vi brukar börja med ett fysiskt möte eller online, där vi lyssnar på dina idéer och behov. Vi berättar om vad som är grundläggande för en bra ljussättning och vad vi tänker kan vara viktigt i ditt projekt. Därefter skräddarsys uppdragets innehåll efter dina behov. Vi lämnar ett prisförslag, en tydlig beskrivning av arbetsgången och när uppdraget beräknas att vara klart.',
+    a: 'Jag brukar börja med ett möte på plats eller online, där jag lyssnar på dina idéer och behov. Jag berättar vad som är grundläggande för en bra ljussättning och vad jag tror kan vara viktigt i ditt projekt. Därefter skräddarsys uppdragets innehåll efter dina behov. Du får ett prisförslag, en tydlig beskrivning av arbetsgången och när uppdraget beräknas att vara klart.',
   },
   {
     q: 'Vilka typer av belysningsförslag tar ni fram? Har ni någon särskild stil?',
-    a: 'Det är viktigt för oss att belysningen passar för platsen och vi är måna om att vara lyhörda för dina önskemål genom hela uppdraget. Varje projekt är unikt! I vissa projekt, till exempel i kustnära områden, är det viktigt att armaturvalen anpassas till att klara tuffa väderförhållanden. I andra projekt där exempelvis butiksvaror eller tavlor ska ljussättas föreslår vi armaturer med hög färgåtergivning.',
+    a: 'Det är viktigt för mig att belysningen passar för platsen och jag är mån om att vara lyhörd för dina önskemål genom hela uppdraget. Varje projekt är unikt! I vissa projekt, till exempel i kustnära områden, är det viktigt att armaturvalen anpassas till att klara tuffa väderförhållanden. I andra projekt där exempelvis butiksvaror eller tavlor ska ljussättas föreslår jag armaturer med hög färgåtergivning.',
   },
   {
     q: 'Kan ni även köpa in armaturer?',
-    a: 'Ja, om ni vill det. Vi har ett stort kontaktnät bland belysningsleverantörer och kan ofta få fram förmånligare priser än i vanlig handel. Glimra Ljusdesign kan också köpa in armaturer från belysningsdistributörer som enbart säljer produkter till yrkesverksamma inom el- och ljusbranschen. Vi kan därför erbjuda ett väldigt brett utbud av armaturer och är inte knutna till någon särskild leverantör. I varje projekt väljer vi ut de armaturer som passar bäst till ljusförslaget.',
+    a: 'Ja, om du vill det. Jag har ett stort kontaktnät bland belysningsleverantörer och kan ofta få fram förmånligare priser än i vanlig handel. Jag kan också köpa in armaturer från belysningsdistributörer som enbart säljer produkter till yrkesverksamma inom el- och ljusbranschen. Jag kan därför erbjuda ett väldigt brett utbud av armaturer och är inte knuten till någon särskild leverantör. I varje projekt väljer jag ut de armaturer som passar bäst till ljusförslaget.',
   },
   {
     q: 'Vad är skillnaden på en ljusdesigner och en elektriker?',
-    a: 'En ljusdesigner är expert på hur rum och platser ska ljussättas för att skapa rätt atmosfär och funktion. Som ljusdesigner har man kunskap om hur olika typer av ljus påverkar människan. En elektriker fokuserar mer på det tekniska, till exempel genom att installera armaturer och dra ledningar. För bästa slutresultat samarbetar Glimra Ljusdesign med duktiga elektriker, som ser till att föreslagen belysning blir säkert och professionellt installerad.',
+    a: 'En ljusdesigner är expert på hur rum och platser ska ljussättas för att skapa rätt atmosfär och funktion. Som ljusdesigner har man kunskap om hur olika typer av ljus påverkar människan. En elektriker fokuserar mer på det tekniska, till exempel genom att installera armaturer och dra ledningar. För bästa slutresultat samarbetar jag med duktiga elektriker, som ser till att föreslagen belysning blir säkert och professionellt installerad.',
   },
   {
     q: 'Hur bokar jag en konsultation med er?',
-    a: 'Du kan enkelt boka via kontaktformuläret här på sidan eller genom att kontakta oss direkt via telefon 073-776 19 22 eller mejl kristina@glimraljus.se.',
+    a: 'Du kan enkelt boka via kontaktformuläret här på sidan eller genom att kontakta mig direkt via telefon 073-776 19 22 eller mejl kristina@glimraljus.se.',
   },
   {
     q: 'Vad kostar en ljuskonsultation eller belysningsplan?',
@@ -417,15 +417,15 @@ export const faq = [
   },
   {
     q: 'När i bygg- eller renoveringsprocessen bör jag kontakta er?',
-    a: 'Så tidigt som möjligt. Det bästa är att börja planera för belysning i god tid innan elektrikern ska börja dra rör och kablar. När vi kommer in tidigt finns friheten att placera armaturer och uttag där de har bäst funktion. Då finns också möjlighet att välja exakt de armaturer och den ljusstyrning som passar. Det är också bra att ha tid att fundera igenom olika alternativ! Belysningen kommer att framhäva arkitekturen och möblerna – det är viktigt att det känns rätt!',
+    a: 'Så tidigt som möjligt. Det bästa är att börja planera för belysning i god tid innan elektrikern ska börja dra rör och kablar. När jag kommer in tidigt finns friheten att placera armaturer och uttag där de har bäst funktion. Då finns också möjlighet att välja exakt de armaturer och den ljusstyrning som passar. Det är också bra att ha tid att fundera igenom olika alternativ! Belysningen kommer att framhäva arkitekturen och möblerna – det är viktigt att det känns rätt!',
   },
 ];
 
 export const process = [
   { title: 'Kostnadsfritt telefonmöte', text: 'Berätta kort om ditt hem, din trädgård eller verksamhet. Vi pratar igenom vad du vill uppnå och vilken hjälp som passar.' },
-  { title: 'Rådgivning på plats eller online', text: 'Vi lyssnar på dina idéer och behov. På plats har Kristina med sig provarmaturer så att du kan se och känna skillnaden direkt.' },
+  { title: 'Rådgivning på plats eller online', text: 'Jag lyssnar på dina idéer och behov. På plats har jag med mig provarmaturer så att du kan se och känna skillnaden direkt.' },
   { title: 'Prisförslag och belysningsplan', text: 'Du får ett prisförslag och en tydlig arbetsgång. Belysningsplanen innehåller placeringar, armaturförslag och ljusstyrning – med skisser och ritningar.' },
-  { title: 'Provbelysning och installation', text: 'Vid behov provbelyser vi innan installation. Glimra samarbetar med duktiga elektriker som installerar säkert och professionellt.' },
+  { title: 'Provbelysning och installation', text: 'Vid behov provbelyser jag innan installation. Jag samarbetar med duktiga elektriker som installerar säkert och professionellt.' },
 ];
 
 export const posts = [

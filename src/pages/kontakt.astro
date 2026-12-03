@@ -3,8 +3,8 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { contact, img } from '../data/site';
 ---
-<Base title="Boka kostnadsfritt telefonmöte | Glimra Ljusdesign i Göteborg" description="Boka ett kostnadsfritt telefonmöte med ljusdesigner Kristina Karlberg. Ring 073-776 19 22 eller lämna ditt nummer så ringer hon upp dig.">
-  <PageHero eyebrow="Kontakt" title="Boka kostnadsfritt telefonmöte" lead="Berätta kort vad du funderar på och när det passar att bli uppringd, så ringer Kristina upp dig. Du kan också ringa direkt." />
+<Base title="Boka kostnadsfritt telefonmöte | Glimra Ljusdesign i Göteborg" description="Boka ett kostnadsfritt telefonmöte med mig, ljusdesigner Kristina Karlberg. Ring 073-776 19 22 eller lämna ditt nummer så ringer jag upp dig.">
+  <PageHero eyebrow="Kontakt" title="Boka kostnadsfritt telefonmöte" lead="Berätta kort vad du funderar på och när det passar att bli uppringd, så ringer jag upp dig. Du kan också ringa direkt." />
   <section class="section">
     <div class="wrap split" style="align-items:start">
       <div>
@@ -36,7 +36,7 @@ import { contact, img } from '../data/site';
         <div id="tack" class="tack" tabindex="-1" hidden>
           <p class="eyebrow" style="margin:0">Tack!</p>
           <h2 style="font-size:1.8rem">Din förfrågan är skickad</h2>
-          <p class="muted" style="margin:0">Kristina ringer upp dig på tiden du valde. Brådskar det? Ring {contact.phone}.</p>
+          <p class="muted" style="margin:0">Jag ringer upp dig på tiden du valde. Brådskar det? Ring {contact.phone}.</p>
           <p class="demo-note" hidden>Förhandsvisning: formuläret är i demoläge och inget mejl skickades.</p>
         </div>
       </div>
@@ -45,7 +45,7 @@ import { contact, img } from '../data/site';
         <div class="item"><span>Ring</span><a href={contact.phoneHref}>{contact.phone}</a></div>
         <div class="item"><span>Mejla</span><a href={`mailto:${contact.email}`}>{contact.email}</a></div>
         <div class="item"><span>Adress</span><p>{contact.street}<br />{contact.zip} {contact.city}</p></div>
-        <p class="muted">Vi utgår från Nya Varvet i Göteborg och tar uppdrag i hela Västsverige. Inget projekt är för litet eller för stort.</p>
+        <p class="muted">Jag utgår från Nya Varvet i Göteborg och tar uppdrag i hela Västsverige. Inget projekt är för litet eller för stort.</p>
       </aside>
     </div>
   </section>
