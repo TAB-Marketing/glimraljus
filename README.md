@@ -1,10 +1,5 @@
 # Glimra Ljusdesign – ny webbplats (utkast)
 
-## Brancher
-
-- `main`: bara landningssidan (plus 404). Menyn och knapparna hoppar till sektioner på sidan, och bokningsknappen öppnar ett mejl. Det är den här versionen som visas för kunden.
-- `komplett-hemsida`: hela sajten med alla undersidor (tjänster, projekt, guider, om, nyheter, frågor och svar, kontakt med formulär, integritetspolicy). Tas fram när kunden vill ha en komplett hemsida.
-
 Uppfräschning av [glimraljus.se](https://glimraljus.se) byggd med [Astro](https://astro.build) som statisk sajt, med kontaktformuläret som Vercel-funktion (`api/kontakt.ts`).
 
 ```bash

@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { guides } from '../../data/site';
+---
+<Base title="Guider om ljus och belysning | Glimra Ljusdesign" description="Korta guider från ljusdesigner Kristina Karlberg om belysning för trädgård, fasad och hem.">
+  <PageHero tight eyebrow="Guider" title="Bra ljus börjar med bra frågor" lead="Korta guider om ljus för trädgård, fasad och hem. Skrivna av en ljusdesigner, för dig som ska planera." />
+  <section class="section section--flush">
+    <div class="wrap">
+      <ul class="guide-list">
+        {guides.map((g) => (
+          <li class="reveal"><a href={`/guider/${g.slug}/`}><span class="guide-list__title">{g.title}</span><span class="guide-list__kicker">{g.kicker}</span><span aria-hidden="true">→</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <CtaBand title="Vill du prata om ditt ljus?" />
+</Base>

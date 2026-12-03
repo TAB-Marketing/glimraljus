@@ -77,10 +77,6 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && nav.classList.contains('open')) toggle.click();
     });
-    // Menyn hoppar till sektioner på samma sida: stäng den när en länk används
-    nav.addEventListener('click', (e) => {
-      if (e.target.closest('a') && nav.classList.contains('open')) toggle.click();
-    });
   }
 
   // Mjuk in-tonning av sektioner

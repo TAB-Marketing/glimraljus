@@ -1,5 +1,5 @@
 ---
-import { contact, services, nav } from '../data/site';
+import { contact, services } from '../data/site';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -11,13 +11,18 @@ const year = new Date().getFullYear();
       <div>
         <h2>Tjänster</h2>
         <ul>
-          {services.map((s) => <li><span>{s.title}</span></li>)}
+          {services.map((s) => <li><a href={`/tjanster/${s.slug}/`}>{s.title}</a></li>)}
+          <li><a href="/projekt/">Projekt</a></li>
         </ul>
       </div>
       <div>
-        <h2>På sidan</h2>
+        <h2>Glimra</h2>
         <ul>
-          {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          <li><a href="/om-glimra-ljusdesign-i-goteborg/">Om Kristina</a></li>
+          <li><a href="/guider/">Guider</a></li>
+          <li><a href="/nyheter/">Nyheter</a></li>
+          <li><a href="/faq/">Frågor & svar</a></li>
+          <li><a href="/kontakt/">Kontakt</a></li>
         </ul>
       </div>
       <div>
@@ -44,6 +49,7 @@ const year = new Date().getFullYear();
         </div>
         <span>© {year} Glimra Ljusdesign</span>
       </div>
+      <span class="legal__links"><a href="/integritetspolicy/">Integritetspolicy</a></span>
     </div>
   </div>
 </footer>

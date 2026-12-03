@@ -1,12 +1,10 @@
 ---
 import type { Project } from '../data/site';
 import { img } from '../data/site';
-interface Props { p: Project; link?: boolean }
-const { p, link = true } = Astro.props;
-// Utan länk (landningssidan på main) blir kortet en vanlig ruta i stället för en länk till projektsidan.
-const Tag = link ? 'a' : 'div';
+interface Props { p: Project }
+const { p } = Astro.props;
 ---
-<Tag class="project reveal" href={link ? `/projekt/${p.slug}/` : undefined} data-cat={p.category}>
+<a class="project reveal" href={`/projekt/${p.slug}/`} data-cat={p.category}>
   <span class="project__media"><img src={img(p.card)} alt={p.cardAlt} loading="lazy" width="768" height="1024" /></span>
   <span class="project__meta">
     <span class="project__cat">{p.category} · {p.place}</span>
@@ -16,4 +14,4 @@ const Tag = link ? 'a' : 'div';
       <span class="project__facts">{p.facts.map((f) => <span>{f}</span>)}</span>
     )}
   </span>
-</Tag>
+</a>

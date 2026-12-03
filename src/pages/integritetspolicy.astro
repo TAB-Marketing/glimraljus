@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { contact } from '../data/site';
+// Utkast enligt TAB:s mall. Lagringstider och mottagare ska bekräftas med kunden innan lansering.
+---
+<Base title="Integritetspolicy | Glimra Ljusdesign" description="Så hanterar Glimra Ljusdesign dina personuppgifter när du kontaktar oss eller besöker webbplatsen.">
+  <PageHero title="Integritetspolicy" lead="Så hanterar vi dina personuppgifter när du besöker webbplatsen eller hör av dig till oss." />
+  <section class="section">
+    <div class="wrap narrow prose">
+      <h2>Personuppgiftsansvarig</h2>
+      <p>
+        {contact.company}, {contact.person}<br />
+        {contact.street}, {contact.zip} {contact.city}<br />
+        E-post: <a href={`mailto:${contact.email}`}>{contact.email}</a> · Telefon: {contact.phone}
+      </p>
+
+      <h2>Vilka uppgifter vi samlar in</h2>
+      <p>När du skickar en förfrågan via kontaktformuläret, mejlar eller ringer oss behandlar vi de uppgifter du själv lämnar: namn, e-postadress, telefonnummer och det du skriver i meddelandet. Blir du kund behandlar vi även de uppgifter som behövs för uppdraget och faktureringen, till exempel adress till platsen som ska ljussättas.</p>
+
+      <h2>Varför och med vilken rättslig grund</h2>
+      <ul>
+        <li><strong>Besvara din förfrågan</strong> – berättigat intresse och, när du skickar formuläret, ditt samtycke.</li>
+        <li><strong>Genomföra ett uppdrag</strong> – fullgörande av avtal med dig.</li>
+        <li><strong>Bokföring</strong> – rättslig förpliktelse enligt bokföringslagen.</li>
+      </ul>
+
+      <h2>Hur länge vi sparar uppgifterna</h2>
+      <p>Förfrågningar som inte leder till ett uppdrag sparas i högst 24 månader och raderas sedan. Uppgifter om kunder sparas så länge uppdraget pågår och därefter så länge det behövs för eventuella garantifrågor. Räkenskapsinformation sparas i sju år enligt bokföringslagen.</p>
+
+      <h2>Vem som får ta del av uppgifterna</h2>
+      <p>Vi säljer aldrig dina uppgifter. De delas bara med leverantörer som behövs för att driva verksamheten och webbplatsen:</p>
+      <ul>
+        <li><strong>Vercel Inc.</strong> – driftar webbplatsen och kontaktformuläret.</li>
+        <li><strong>Resend</strong> – levererar formulärets meddelanden till vår e-post.</li>
+        <li><strong>Vår e-postleverantör</strong> – där förfrågningar och korrespondens lagras.</li>
+        <li><strong>Samarbetspartners i ett uppdrag</strong>, till exempel elektriker, bara om du vill gå vidare och efter överenskommelse med dig.</li>
+      </ul>
+      <p>Vercel och Resend är amerikanska företag. Överföring till USA sker med stöd av EU-kommissionens beslut om EU–US Data Privacy Framework och/eller EU:s standardavtalsklausuler.</p>
+
+      <h2 id="cookies">Cookies och lagring i webbläsaren</h2>
+      <p>Webbplatsen använder inga spårnings- eller marknadsföringscookies. Det enda som sparas i din webbläsare är ditt val av tidsläge (dag, skymning eller natt), och det stannar hos dig och skickas aldrig till oss. Om vi i framtiden lägger till besöksstatistik uppdateras den här policyn.</p>
+
+      <h2>Dina rättigheter</h2>
+      <p>Du har rätt att begära tillgång till, rättelse av eller radering av dina uppgifter, att begära begränsning av behandlingen, att invända mot behandling som grundar sig på berättigat intresse och att återkalla ett samtycke. Du har också rätt till dataportabilitet. Kontakta oss på <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+
+      <h2>Klagomål</h2>
+      <p>Om du anser att vi behandlar dina uppgifter felaktigt kan du lämna klagomål till Integritetsskyddsmyndigheten (IMY), <a href="https://www.imy.se" rel="noopener">imy.se</a>.</p>
+
+      <p class="muted">Senast uppdaterad: december 2026.</p>
+    </div>
+  </section>
+</Base>

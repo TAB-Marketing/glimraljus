@@ -6,7 +6,7 @@ const {
   text = 'Inget projekt är för litet eller för stort. Berätta kort vad du funderar på, så ringer Kristina upp dig.',
 } = Astro.props;
 ---
-<section class="section cta-band" id="kontakt">
+<section class="section cta-band">
   <div class="wrap">
     <div class="reveal">
       <p class="eyebrow">Kostnadsfritt telefonmöte</p>
@@ -14,7 +14,7 @@ const {
     </div>
     <div class="cta-band__actions reveal">
       <p class="lead" style="margin:0">{text}</p>
-      <a class="btn btn--primary" href={`mailto:${contact.email}?subject=${encodeURIComponent('Boka kostnadsfritt telefonmöte')}`}>Boka kostnadsfritt telefonmöte <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn--primary" href="/kontakt/">Boka kostnadsfritt telefonmöte <span class="arrow" aria-hidden="true">→</span></a>
       <div class="cta-band__contact">
         <a href={contact.phoneHref}>{contact.phone}</a>
         <a href={`mailto:${contact.email}`}>{contact.email}</a>
