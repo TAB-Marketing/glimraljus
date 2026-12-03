@@ -2,7 +2,10 @@
 // Bilderna ligger kvar i WordPress mediabibliotek tills vidare – byt UPLOADS
 // till '/bilder/' när filerna flyttats in i /public/bilder.
 export const UPLOADS = 'https://glimraljus.se/wp-content/uploads/';
-export const img = (path: string) => (path.startsWith('http') ? path : UPLOADS + path);
+// Använd alltid originalfilen (största versionen i WordPress), inte nedskalade -768x1024-varianter.
+// Hero-bilden har egen srcset och skickar sina storlekar med full: true.
+export const img = (path: string, full = false) =>
+  path.startsWith('http') ? path : UPLOADS + (full ? path : path.replace(/-\d{2,4}x\d{2,4}(\.\w+)$/, '$1'));
 
 export const contact = {
   company: 'Glimra Ljusdesign',
@@ -19,6 +22,11 @@ export const contact = {
   facebook: 'https://facebook.com/Glimra-Ljusdesign-103935878361321',
 };
 
+// Huvudbilder för tidsläget. Skymning är grundbilden i index.astro. Saknas dag eller natt simuleras
+// de med filter. Lägg in riktiga bilder på samma trädgård här (sökväg som för övriga bilder)
+// så fadar sajten mellan dem i stället.
+export const heroBilder: { dag?: string; natt?: string } = {};
+
 export const nav = [
   {
     label: 'Tjänster',
@@ -30,15 +38,11 @@ export const nav = [
     ],
   },
   { label: 'Projekt', href: '/projekt/' },
+  { label: 'Guider', href: '/guider/' },
   { label: 'Om Kristina', href: '/om-glimra-ljusdesign-i-goteborg/' },
-  { label: 'Nyheter', href: '/nyheter/' },
-  { label: 'Frågor & svar', href: '/faq/' },
+  { label: 'Kontakt', href: '/kontakt/' },
 ];
 
-export const areas = [
-  'Kungsbacka', 'Kullavik', 'Särö', 'Hovås', 'Askim', 'Västra Frölunda', 'Göteborg', 'Örgryte',
-  'Torslanda', 'Kungälv', 'Ale', 'Stenungsund', 'Lerum', 'Mölnlycke', 'Kinna', 'Varberg', 'Partille',
-];
 
 export const pressPdf = img('2026/10/glimra-ljusdesign-i-allt-om-tradgard-pdf.pdf');
 
@@ -128,11 +132,14 @@ export type Project = {
   credits: { label: string; value: string }[];
   photos: Photo[];
   seoTitle: string;
+  /** Korta fakta som visas på projektkortet. Hämtade ur projektets egen text. */
+  facts?: string[];
 };
 
 export const projects: Project[] = [
   {
     slug: 'interiorbelysning-villa-vassingso-i-onsala',
+    facts: ['Från byggstart', 'Varmt ljus, hög färgåtergivning'],
     title: 'Villa Vässingsö',
     place: 'Onsala',
     category: 'Inomhus',
@@ -167,6 +174,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'tradgard-naset-i-goteborg',
+    facts: ['Bländfritt ljus', 'Olika färgtemperaturer', 'Installation: MAELAB'],
     title: 'Villaträdgård på Näset',
     place: 'Göteborg',
     category: 'Trädgård',
@@ -193,6 +201,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'bakat-frolunda-torg',
+    facts: ['Hög färgåtergivning', 'Arbetsljus för personalen'],
     title: 'Bakat',
     place: 'Frölunda torg',
     category: 'Butik',
@@ -220,6 +229,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'tradgard-orgryte-i-goteborg',
+    facts: ['Trygga gångstigar och trappor', 'Utsikt inifrån huset', 'Installation: MAELAB'],
     title: 'Trädgård i Örgryte',
     place: 'Göteborg',
     category: 'Trädgård',
@@ -248,6 +258,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'fasadbelysning-askim-i-goteborg',
+    facts: ['Provbelysning på plats', 'Dimbart, varm färgtemperatur', 'Installation: Liljebergs El'],
     title: 'Fasadbelysning i Askim',
     place: 'Göteborg',
     category: 'Fasad',
@@ -275,6 +286,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'brf-ojersjo-partille',
+    facts: ['Två innergårdar', 'Ljus på befintlig växtlighet', 'Mindre risk för fallskador'],
     title: 'BRF Öjersjö',
     place: 'Partille',
     category: 'BRF',
@@ -296,6 +308,77 @@ export const projects: Project[] = [
       { src: '2026/10/ojersjo-3-scaled-1-768x1024.webp', alt: 'Innergården har fått träd och växter upplysta som komplement till låga pollare.', tall: true },
       { src: '2026/10/ojesrjo-1-scaled-1-768x1024.webp', alt: 'De boende möts av välkomnande ljus på träd och växter.', tall: true },
       { src: '2026/10/tebelysning-innergard-brf.jpg', alt: 'Välkomnande belysning vid föreningens entré.' },
+    ],
+  },
+];
+
+export type GuideSection = { h: string; p: string[] };
+export type Guide = {
+  slug: string;
+  title: string;
+  kicker: string;
+  lead: string;
+  image: string;
+  imageAlt: string;
+  sections: GuideSection[];
+  service: string;
+  projects: string[];
+  date: string;
+};
+
+// Guidernas innehåll bygger på sådant som redan står på sajten (frågor och svar, projektbeskrivningar,
+// reportaget i Allt om trädgård). UTKAST: Kristina ska läsa och godkänna texterna innan lansering.
+export const guides: Guide[] = [
+  {
+    slug: 'ljus-i-tradgarden',
+    title: 'Ljus i trädgården',
+    kicker: 'Så lyfter du fram det som är vackert, utan att blända',
+    lead: 'Oftast behövs inte mängder med strålkastare. Det är ett träd, ett berg eller en stenmur som lyfts fram med rätt ljus.',
+    image: '2026/10/orgryte-3-scaled-1-768x1024.webp',
+    imageAlt: 'Strålkastare med varmt ljus som lyser upp ett träd med röda höstfärger.',
+    service: 'utomhusbelysning',
+    projects: ['tradgard-orgryte-i-goteborg', 'tradgard-naset-i-goteborg'],
+    date: '2026-12-03',
+    sections: [
+      { h: 'Börja med utsikten inifrån', p: ['Titta ut från rummen där du sitter på kvällarna. I stället för att möta mörker kan du få en vacker tavla som följer årstiderna, med allt från sprakande höstfärger till vintergrön växtlighet. Därför planerar vi ljuset från både inne och ute.'] },
+      { h: 'Låt ljuset ta fram något, inte lysa upp allt', p: ['Välj några få saker som får stå i centrum, till exempel ett träd, en stenmur eller en staty. Ljus på olika höjder och avstånd skapar djup i utemiljön.'] },
+      { h: 'Undvik bländning, välj varmt ljus', p: ['Armaturerna ska placeras och riktas så att ljuskällan inte syns. Färgtemperatur och färgåtergivning påverkar hur växter och material upplevs, och varmt ljus med hög färgåtergivning ger oftast ett mer inbjudande resultat.'] },
+      { h: 'Tänk på trygghet, klimat och djur', p: ['Gångstigar och trappor behöver ljus för att det ska kännas tryggt och för att ingen ska snubbla. Nära kusten måste armaturerna tåla tuffa väderförhållanden. Ljussätt också med hänsyn till insekter och nattlevande djur.'] },
+      { h: 'Provbelys innan du köper', p: ['Placeringar och ljusstyrka är lättare att bedöma på plats i mörkret än på en ritning. Därför provbelyser vi med provarmaturer innan något installeras, och det minskar risken för felköp.'] },
+    ],
+  },
+  {
+    slug: 'fasad-och-entre',
+    title: 'Fasad och entré',
+    kicker: 'Ljus som välkomnar och gör vägen fram trygg',
+    lead: 'Ett hus som ligger dolt i mörkret kan bli välkomnande med några rätt valda armaturer.',
+    image: '2026/10/Fasadbelysning-Askim-scaled-1-768x1024.jpg',
+    imageAlt: 'Fasadbelysning med ljuslyktor på ett hus i New England-stil.',
+    service: 'utomhusbelysning',
+    projects: ['fasadbelysning-askim-i-goteborg', 'brf-ojersjo-partille'],
+    date: '2026-12-03',
+    sections: [
+      { h: 'Välj stil efter husets karaktär', p: ['Armaturerna på fasaden syns även på dagen, så de ska passa husets uttryck. På en villa i New England-stil blev valet lyktor.'] },
+      { h: 'Dimbart och varmt', p: ['Dimbara ljuskällor med varm färgtemperatur ger en fin stämning och gör att du kan anpassa ljuset efter kväll, årstid och tillfälle.'] },
+      { h: 'Led fram med växter och träd', p: ['Ljus på utvalda växter och träd gör entrén mer synlig och välkomnande. Samtidigt blir gångstigen lättare att se, och det känns tryggare att komma hem på kvällen.'] },
+      { h: 'Gemensamma utemiljöer', p: ['För bostadsrättsföreningar handlar det ofta om tryggheten. Mörka innergårdar kan göra att boende snubblar eller inte ser sittbänkar. I BRF Öjersjö lyfte vi i stället fram växtligheten som redan fanns, utan nya lyktstolpar eller fler pollare.'] },
+    ],
+  },
+  {
+    slug: 'ljus-hemma-vid-renovering',
+    title: 'Ljus hemma vid renovering',
+    kicker: 'Planera belysningen innan elektrikern drar kablar',
+    lead: 'Ju tidigare belysningen planeras, desto friare blir du att placera armaturer och uttag där de gör bäst nytta.',
+    image: '2026/11/inredning-belysning-vardagsrum-812x1024.jpg',
+    imageAlt: 'Vardagsrum med ryggåstak och strålkastare som går att reglera i tre steg.',
+    service: 'inomhusbelysning',
+    projects: ['interiorbelysning-villa-vassingso-i-onsala'],
+    date: '2026-12-03',
+    sections: [
+      { h: 'Kontakta en ljusdesigner tidigt', p: ['Det bästa är att börja planera i god tid innan elektrikern ska dra rör och kablar. Då kan du välja exakt de armaturer och den ljusstyrning som passar, och du hinner fundera igenom olika alternativ.'] },
+      { h: 'Flexibelt när möbleringen inte är klar', p: ['Om möbler och tavlor inte är placerade ännu fungerar riktbara strålkastare bra, till exempel i ett ryggåstak. Då kan ljuset justeras när rummet tagit form.'] },
+      { h: 'Diskreta spotlights där funktionen räknas', p: ['I badrum, hall, tvättstuga och grovkök passar spotlights där själva ljuskällan syns så lite som möjligt. Det är ljuset som ska tala, inte armaturen.'] },
+      { h: 'Varmt ljus med hög färgåtergivning', p: ['Genom hela huset gör varmt ljus med hög färgåtergivning att material, träd och färger visas som de är, och det skapar en inbjudande stämning.'] },
     ],
   },
 ];

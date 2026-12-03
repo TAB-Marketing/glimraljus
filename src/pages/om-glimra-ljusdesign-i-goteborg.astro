@@ -3,10 +3,10 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Quotes from '../components/Quotes.astro';
-import { img, areas, contact } from '../data/site';
+import { img, contact } from '../data/site';
 ---
 <Base title="Om Glimra Ljusdesign – ljusdesigner Kristina Karlberg" description="Glimra Ljusdesign drivs av Kristina Karlberg, ljusdesigner och utbildad ljustekniker i Nya Varvet, Göteborg. Personligt och professionellt." image="2026/10/ljusdesigner-kristina-karlberg-hosttrad-683x1024.webp">
-  <PageHero eyebrow="Om Glimra" title="Personligt och <em>professionellt</em>" lead="Glimra Ljusdesign är ett litet, personligt företag med lokal förankring i Göteborg – och med ljus som passion." />
+  <PageHero eyebrow="Om Glimra" title="Personligt och professionellt" lead="Glimra Ljusdesign är ett litet, personligt företag med lokal förankring i Göteborg – och med ljus som passion." />
 
   <section class="section">
     <div class="wrap split">
@@ -14,7 +14,7 @@ import { img, areas, contact } from '../data/site';
         <img src={img('2026/10/ljusdesigner-kristina-karlberg-hosttrad-683x1024.webp')} alt="Ljusdesigner Kristina Karlberg vid ett ljussatt höstträd." width="683" height="1024" />
       </div>
       <div class="split__body reveal">
-        <h2>”Människor ska kunna njuta av <em>vackert ljus</em> i sin vardag”</h2>
+        <h2>”Människor ska kunna njuta av vackert ljus i sin vardag”</h2>
         <p class="lead">Glimra Ljusdesign drivs av {contact.person}, som är ljusdesigner och även utbildad ljustekniker, med mångårig erfarenhet från olika typer av belysningsprojekt. Företaget ligger i {contact.area}.</p>
         <p>Personliga möten med kunder och lokala samarbetspartners är viktiga. Genom åren har Kristina byggt upp ett nätverk med duktiga elektriker, snickare, arkitekter, trädgårdsmästare och belysningsleverantörer att samarbeta med när behov uppstår. Alla uppdrag skräddarsys efter platsens förutsättningar och kundens behov.</p>
         <p>Vi arbetar gärna konstnärligt med ljus och tycker om att kombinera konstnärligt uttryck med tekniska lösningar. Ljus är vår passion!</p>
@@ -26,7 +26,7 @@ import { img, areas, contact } from '../data/site';
     <div class="wrap split">
       <div class="split__body reveal">
         <p class="eyebrow">Det här hjälper vi dig med</p>
-        <h2>Från idé och skiss till färdig ljussättning</h2>
+        <h2 class="u">Från idé och skiss till färdig ljussättning</h2>
         <ul class="checklist">
           <li>Ljusdesign för hem, trädgård, butik, restaurang och arbetsplats</li>
           <li>Ljusrådgivning anpassad efter platsens förutsättningar och dina behov</li>
@@ -38,8 +38,7 @@ import { img, areas, contact } from '../data/site';
       <div class="split__body reveal">
         <p class="eyebrow">Var vi finns</p>
         <h2>Göteborg med omnejd</h2>
-        <p class="muted">Vi arbetar oftast inom cirka 10 mil från Göteborgsregionen. Exempel på platser där vi utfört uppdrag:</p>
-        <ul class="areas">{areas.map((a) => <li>{a}</li>)}</ul>
+        <p class="muted">Vi arbetar oftast inom cirka 10 mil från Göteborgsregionen.</p>
         <p class="muted">Finns du längre bort och har ett spännande projekt? Hör av dig – vi brukar hitta en lösning.</p>
       </div>
     </div>

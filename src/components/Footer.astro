@@ -2,7 +2,7 @@
 import { contact, services, img } from '../data/site';
 const year = new Date().getFullYear();
 ---
-<footer class="site-footer">
+<footer class="site-footer dark">
   <div class="wrap cols">
     <div>
       <a class="brand" href="/"><img src={img('2026/10/glimra-ljusdesign-logga.webp')} alt="Glimra Ljusdesign" width="132" height="44" /></a>
@@ -27,6 +27,7 @@ const year = new Date().getFullYear();
       <h2>Glimra</h2>
       <ul>
         <li><a href="/om-glimra-ljusdesign-i-goteborg/">Om Kristina</a></li>
+        <li><a href="/guider/">Guider</a></li>
         <li><a href="/nyheter/">Nyheter</a></li>
         <li><a href="/faq/">Frågor & svar</a></li>
         <li><a href="/kontakt/">Kontakt</a></li>
@@ -43,6 +44,6 @@ const year = new Date().getFullYear();
   </div>
   <div class="wrap legal">
     <span>© {year} Glimra Ljusdesign</span>
-    <span class="legal__links"><a href="/integritetspolicy/">Integritetspolicy</a><button type="button" class="linklike" data-cookie-settings>Cookie-inställningar</button></span>
+    <span class="legal__links"><a href="/integritetspolicy/">Integritetspolicy</a></span>
   </div>
 </footer>

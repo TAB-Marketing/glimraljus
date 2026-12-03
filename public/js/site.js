@@ -2,40 +2,6 @@
 (() => {
   const root = document.documentElement;
 
-  // Tänd/Släck – dag- och nattläge
-  const toggles = document.querySelectorAll('[data-theme-toggle]');
-  const meta = document.querySelector('meta[name=theme-color]');
-  const syncTheme = () => {
-    const day = root.dataset.theme === 'dag';
-    toggles.forEach((t) => {
-      t.setAttribute('aria-checked', String(day));
-      t.setAttribute('aria-label', day ? 'Släck ljuset – byt till nattläge' : 'Tänd ljuset – byt till dagläge');
-      const label = t.querySelector('.switch__label');
-      if (label) label.textContent = day ? 'Tänt' : 'Släckt';
-    });
-    if (meta) meta.setAttribute('content', day ? '#f3efe7' : '#0a0a0c');
-  };
-  syncTheme();
-  toggles.forEach((t) => t.addEventListener('click', () => {
-    root.dataset.theme = root.dataset.theme === 'dag' ? 'natt' : 'dag';
-    try { localStorage.setItem('glimra-tema', root.dataset.theme); } catch {}
-    syncTheme();
-  }));
-
-  // Intro: lampan som tänds. Kort, hoppas över vid klick, tangent eller scroll.
-  if (root.classList.contains('intro-on')) {
-    const intro = document.querySelector('.intro');
-    try { sessionStorage.setItem('glimra-intro', '1'); } catch {}
-    const end = () => {
-      if (!root.classList.contains('intro-on')) return;
-      intro?.classList.add('done');
-      setTimeout(() => root.classList.remove('intro-on'), 420);
-      ['click', 'keydown', 'wheel', 'touchstart'].forEach((ev) => window.removeEventListener(ev, end));
-    };
-    if (!intro) root.classList.remove('intro-on');
-    ['click', 'keydown', 'wheel', 'touchstart'].forEach((ev) => window.addEventListener(ev, end, { passive: true }));
-    setTimeout(() => root.classList.remove('intro-on'), 2900);
-  }
   requestAnimationFrame(() => root.classList.add('loaded'));
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -88,6 +54,32 @@
       update();
     }
   }
+  // Tidsläge: byter bara huvudbilden. Auto följer klockan, annars gäller besökarens val (sparas bara i den egna webbläsaren)
+  const tidKnappar = [...document.querySelectorAll('[data-tid-val]')];
+  const upplost = (m) => {
+    if (m !== 'auto') return m;
+    const h = new Date().getHours();
+    return h >= 7 && h < 17 ? 'dag' : h >= 17 && h < 21 ? 'skymning' : 'natt';
+  };
+  const lasTid = () => { try { return localStorage.getItem('glimra-tid') || 'auto'; } catch { return 'auto'; } };
+  const sattTid = (m) => {
+    root.dataset.tid = upplost(m);
+    tidKnappar.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tidVal === m)));
+  };
+  sattTid(lasTid());
+  tidKnappar.forEach((b) => b.addEventListener('click', () => {
+    try { localStorage.setItem('glimra-tid', b.dataset.tidVal); } catch {}
+    sattTid(b.dataset.tidVal);
+  }));
+
+  // Header: platt överst, rund pill när sidan scrollats
+  const header = document.querySelector('.site-header');
+  if (header) {
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
   // Mobilmeny
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.getElementById('huvudmeny');
@@ -120,15 +112,6 @@
     const input = ba.querySelector('input[type=range]');
     if (input) input.addEventListener('input', () => ba.style.setProperty('--pos', input.value + '%'));
   });
-
-  // Projektfilter
-  const filterButtons = document.querySelectorAll('[data-filter]');
-  filterButtons.forEach((b) => b.addEventListener('click', () => {
-    filterButtons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    document.querySelectorAll('#projektlista .project').forEach((card) => {
-      card.hidden = b.dataset.filter !== 'Alla' && card.dataset.cat !== b.dataset.filter;
-    });
-  }));
 
   // Kontaktformulär
   const form = document.querySelector('form[data-kontakt]');
@@ -174,23 +157,4 @@
     });
   }
 
-  // Cookie-samtycke. Sajten använder i dag inga spårningscookies; valet sparas
-  // så att eventuell statistik/pixel kan laddas först efter "Godkänn alla".
-  const KEY = 'glimra-samtycke';
-  const banner = document.getElementById('cookie-banner');
-  const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
-  const save = (v) => { try { localStorage.setItem(KEY, v); } catch {} };
-  const loadOptional = () => { /* Lägg till statistik/pixel här, och i CSP, när det behövs. */ };
-  const show = () => { if (banner) { banner.hidden = false; banner.querySelector('button')?.focus({ preventScroll: true }); } };
-  if (banner) {
-    const choice = read();
-    if (!choice) banner.hidden = false;
-    else if (choice === 'alla') loadOptional();
-    banner.querySelectorAll('[data-consent]').forEach((b) => b.addEventListener('click', () => {
-      save(b.dataset.consent);
-      banner.hidden = true;
-      if (b.dataset.consent === 'alla') loadOptional();
-    }));
-  }
-  document.querySelectorAll('[data-cookie-settings]').forEach((b) => b.addEventListener('click', show));
 })();

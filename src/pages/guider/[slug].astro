@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { guides, projects, services, contact, img, type Guide } from '../../data/site';
+
+export function getStaticPaths() {
+  return guides.map((g) => ({ params: { slug: g.slug }, props: { g } }));
+}
+const { g } = Astro.props as { g: Guide };
+const related = projects.filter((p) => g.projects.includes(p.slug));
+const service = services.find((s) => s.slug === g.service)!;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: g.title,
+  description: g.lead,
+  datePublished: g.date,
+  image: img(g.image),
+  author: { '@type': 'Person', name: contact.person, jobTitle: 'Ljusdesigner' },
+  publisher: { '@id': 'https://glimraljus.se/#foretag' },
+};
+---
+<Base
+  title={`${g.title}: ${g.kicker} | Glimra Ljusdesign`}
+  description={g.lead}
+  image={g.image}
+  imageAlt={g.imageAlt}
+  type="article"
+  schema={schema}
+>
+  <PageHero
+    eyebrow="Guide"
+    title={g.title}
+    lead={g.lead}
+    image={g.image}
+    imageAlt={g.imageAlt}
+    crumbs={[{ label: 'Guider', href: '/guider/' }]}
+  />
+  <section class="section">
+    <div class="wrap narrow">
+      <div class="guide-body">
+        {g.sections.map((s) => (
+          <div class="reveal">
+            <h2>{s.h}</h2>
+            {s.p.map((t) => <p>{t}</p>)}
+          </div>
+        ))}
+        <p class="reveal" style="margin-top:40px"><a class="link-arrow" href={`/tjanster/${service.slug}/`}>Läs om {service.title.toLowerCase()} <span aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+  </section>
+  {related.length > 0 && (
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="eyebrow">Så blev det</p><h2>Projekt som visar det i praktiken</h2></div>
+        <div class="projects">{related.map((p) => <ProjectCard p={p} />)}</div>
+      </div>
+    </section>
+  )}
+  <CtaBand />
+</Base>

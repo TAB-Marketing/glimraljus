@@ -1,8 +1,8 @@
 ---
-import '@fontsource/plus-jakarta-sans/latin-400.css';
-import '@fontsource/plus-jakarta-sans/latin-500.css';
-import '@fontsource/instrument-serif/latin-400.css';
-import '@fontsource/instrument-serif/latin-400-italic.css';
+import '@fontsource/familjen-grotesk/latin-500.css';
+import '@fontsource/familjen-grotesk/latin-600.css';
+import '@fontsource/source-serif-4/latin-400.css';
+import '@fontsource/source-serif-4/latin-600.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -56,7 +56,7 @@ const business = {
 const ld = [business, ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])];
 ---
 <!doctype html>
-<html lang="sv" class="no-js" data-theme="natt">
+<html lang="sv" class="no-js">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -64,7 +64,7 @@ const ld = [business, ...(schema ? (Array.isArray(schema) ? schema : [schema]) :
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#0a0a0c" />
+    <meta name="theme-color" content="#f2efe9" />
     <link rel="icon" href={img('2026/10/glimraljus.se-favicon.webp')} type="image/webp" />
 
     <meta property="og:locale" content="sv_SE" />
@@ -77,7 +77,7 @@ const ld = [business, ...(schema ? (Array.isArray(schema) ? schema : [schema]) :
     <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <script is:inline>(function(d){var t,c='js';try{t=localStorage.getItem('glimra-tema')}catch(e){}d.setAttribute('data-theme',t==='dag'?'dag':'natt');try{if(location.pathname==='/'&&!sessionStorage.getItem('glimra-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)c+=' intro-on'}catch(e){}d.className=c})(document.documentElement)</script>
+    <script is:inline>document.documentElement.className='js';try{var m=localStorage.getItem('glimra-tid')||'auto',t=m;if(t==='auto'){var h=new Date().getHours();t=h>=7&&h<17?'dag':h>=17&&h<21?'skymning':'natt'}document.documentElement.dataset.tid=t}catch(e){}</script>
     <script is:inline src="/js/site.js" defer></script>
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   </head>
@@ -90,14 +90,7 @@ const ld = [business, ...(schema ? (Array.isArray(schema) ? schema : [schema]) :
     <Footer />
     <div class="mobile-callbar" aria-label="Snabbkontakt">
       <a class="btn btn--ghost" href={contact.phoneHref}>Ring Kristina</a>
-      <a class="btn btn--primary" href="/kontakt/">Boka rådgivning</a>
+      <a class="btn btn--primary" href="/kontakt/">Boka telefonmöte</a>
     </div>
-    <section id="cookie-banner" class="cookie" role="region" aria-label="Cookie-inställningar" hidden>
-      <p>Sajten använder bara det som behövs för att fungera. Om besöksstatistik läggs till framöver laddas den först när du godkänner. <a href="/integritetspolicy/#cookies">Läs mer</a></p>
-      <div class="cookie__actions">
-        <button class="btn btn--ghost" type="button" data-consent="nodvandiga">Endast nödvändiga</button>
-        <button class="btn btn--primary" type="button" data-consent="alla">Godkänn alla</button>
-      </div>
-    </section>
   </body>
 </html>
