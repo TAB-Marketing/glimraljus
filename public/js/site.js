@@ -54,9 +54,8 @@
       update();
     }
   }
-  // Tidsläge: Auto följer klockan, annars gäller besökarens val (sparas bara i den egna webbläsaren)
+  // Tidsläge: byter bara huvudbilden. Auto följer klockan, annars gäller besökarens val (sparas bara i den egna webbläsaren)
   const tidKnappar = [...document.querySelectorAll('[data-tid-val]')];
-  const temaFarg = { dag: '#f2efe9', skymning: '#2b221d', natt: '#0e0d0c' };
   const upplost = (m) => {
     if (m !== 'auto') return m;
     const h = new Date().getHours();
@@ -66,13 +65,20 @@
   const sattTid = (m) => {
     root.dataset.tid = upplost(m);
     tidKnappar.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tidVal === m)));
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content', temaFarg[root.dataset.tid]);
   };
   sattTid(lasTid());
   tidKnappar.forEach((b) => b.addEventListener('click', () => {
     try { localStorage.setItem('glimra-tid', b.dataset.tidVal); } catch {}
     sattTid(b.dataset.tidVal);
   }));
+
+  // Header: platt överst, rund pill när sidan scrollats
+  const header = document.querySelector('.site-header');
+  if (header) {
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
 
   // Mobilmeny
   const toggle = document.querySelector('.menu-toggle');
@@ -106,15 +112,6 @@
     const input = ba.querySelector('input[type=range]');
     if (input) input.addEventListener('input', () => ba.style.setProperty('--pos', input.value + '%'));
   });
-
-  // Projektfilter
-  const filterButtons = document.querySelectorAll('[data-filter]');
-  filterButtons.forEach((b) => b.addEventListener('click', () => {
-    filterButtons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    document.querySelectorAll('#projektlista .project').forEach((card) => {
-      card.hidden = b.dataset.filter !== 'Alla' && card.dataset.cat !== b.dataset.filter;
-    });
-  }));
 
   // Kontaktformulär
   const form = document.querySelector('form[data-kontakt]');

@@ -24,13 +24,14 @@ bun run check    # astro check + tsc
 - [ ] Bekräfta lagringstider och mottagare i integritetspolicyn med kunden.
 - [ ] Bekräfta med kunden: rubriker, ordval och vilka omdömen som ska lyftas på startsidan.
 - [ ] Låt Kristina läsa och godkänna de tre guiderna (`guides` i `src/data/site.ts`). De är utkast som bygger på sajtens befintliga texter.
-- [ ] Bekräfta tidsläget (Auto, Dag, Skymning, Natt). Auto följer besökarens klocka: dag 07 till 17, skymning 17 till 21, annars natt. Vill ni att sajten alltid startar i dagläge, ändra standardvärdet `'auto'` i inline-skriptet i `src/layouts/Base.astro` och i `lasTid` i `public/js/site.js`, och uppdatera CSP-hashen.
+- [ ] Tidsläget: dag och natt är just nu filter på grundbilden (skymning). Lägg in riktiga bilder på samma trädgård i `heroBilder` (`dag` och `natt`), så fadar sajten mellan dem. Auto följer besökarens klocka: dag 07 till 17, skymning 17 till 21, annars natt.
 - [ ] Logotyp i SVG (nuvarande är en webp).
 - [ ] Högupplösta bilder till projektsidornas toppbilder (flera använder 768 px-versioner).
 
 ## Ändra innehåll eller funktioner
 
-- Tidsläge (Auto, Dag, Skymning, Natt), spotlight och dimmer: `public/js/site.js` + `src/styles/global.css` (teman överst i CSS-filen, komponent i `src/components/TidVal.astro`).
+- Tidsläge (Auto, Dag, Skymning, Natt) byter bara huvudbilden på startsidan: kontroll i `src/components/TidVal.astro`, bilder i `heroBilder` i `src/data/site.ts`, effekter överst i hero-delen av `src/styles/global.css`.
+- Header: platt överst, rund pill som poppar fram vid scroll (`.site-header` i CSS, `is-scrolled` sätts i `public/js/site.js`).
 - Guider: `guides` i `src/data/site.ts`, sidor i `src/pages/guider/`.
 - Fakta på projektkorten: `facts` på varje projekt i `src/data/site.ts`.
 - Ändras det inline-skriptet i `src/layouts/Base.astro` måste dess sha256-hash uppdateras i CSP:n i `vercel.json`.

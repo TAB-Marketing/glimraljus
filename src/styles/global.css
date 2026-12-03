@@ -31,6 +31,7 @@
   --max: 1320px;
   --section: clamp(88px, 11vw, 160px);
   --header-h: 72px;
+  --pill-max: 1200px;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --t-fast: 180ms;
@@ -55,24 +56,6 @@
   background: var(--bg);
   color: var(--text);
 }
-
-/* Tidsläge: samma tokens som ovan, omdefinierade för skymning och natt.
-   Dag är grundtemat. Sektioner med .dark behåller sina egna mörka tokens. */
-html[data-tid='skymning'] {
-  color-scheme: dark;
-  --bg: #2b221d; --bg-2: #352b24; --surface: #3a2f28;
-  --text: #f1e6d8; --text-2: #cdbfae; --text-3: #aa9d8d;
-  --line: rgba(241, 230, 216, 0.16); --line-strong: rgba(241, 230, 216, 0.45);
-  --btn-bg: #f1e6d8; --btn-text: #1d1612; --focus: #f0a24f;
-}
-html[data-tid='natt'] {
-  color-scheme: dark;
-  --bg: #0e0d0c; --bg-2: #151413; --surface: #1b1917;
-  --text: #efebe4; --text-2: #b9b2a8; --text-3: #958e84;
-  --line: rgba(239, 235, 228, 0.14); --line-strong: rgba(239, 235, 228, 0.42);
-  --btn-bg: #efebe4; --btn-text: #161513; --focus: #f0a24f;
-}
-body { transition: background-color 600ms var(--ease), color 600ms var(--ease); }
 
 /* ---------- Bas ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -144,8 +127,27 @@ h3 { font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.01em; }
 .link-arrow:hover { text-decoration-color: currentColor; }
 
 /* ---------- Header ---------- */
-.site-header { position: sticky; top: 0; z-index: var(--z-header); background: var(--bg); border-bottom: 1px solid var(--text); }
-.site-header .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: var(--header-h); }
+/* Headern är platt överst och blir en rund pill som poppar fram när man scrollar.
+   Själva ytan ritas av ::before, så headerns höjd (och sidans layout) ändras aldrig. */
+.site-header { position: sticky; top: 0; z-index: var(--z-header); height: var(--header-h); }
+.site-header::before {
+  content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: 0; right: 0;
+  background: var(--bg); border-radius: 0;
+  box-shadow: inset 0 -1px 0 var(--text), 0 0 0 0 rgba(22, 21, 19, 0), 0 0 0 0 rgba(22, 21, 19, 0);
+  transition: top 500ms var(--ease), bottom 500ms var(--ease), left 500ms var(--ease), right 500ms var(--ease), border-radius 500ms var(--ease), box-shadow 500ms var(--ease), background-color 300ms var(--ease);
+}
+.site-header.is-scrolled::before {
+  top: 10px; bottom: 10px;
+  left: max(12px, calc((100% - var(--pill-max)) / 2)); right: max(12px, calc((100% - var(--pill-max)) / 2));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: inset 0 0 0 0 transparent, 0 0 0 1px var(--line), 0 16px 40px -12px rgba(22, 21, 19, 0.35);
+  animation: pill-pop 650ms var(--ease);
+}
+@keyframes pill-pop { from { transform: translateY(-16px) scale(0.95); opacity: 0.4; } to { transform: none; opacity: 1; } }
+.site-header .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 100%; transition: max-width 500ms var(--ease), padding 500ms var(--ease); }
+.site-header.is-scrolled .bar { max-width: var(--pill-max); padding-inline: 32px; }
 .brand { display: inline-flex; align-items: center; text-decoration: none; }
 .brand img { height: 36px; width: auto; }
 .nav { font-family: var(--font-head); }
@@ -153,11 +155,11 @@ h3 { font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.01em; }
 .nav a { display: block; padding: 10px 14px; text-decoration: none; font-size: 0.98rem; font-weight: 500; color: var(--text); }
 .nav a:hover, .nav a[aria-current='page'] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .nav .has-sub { position: relative; }
-.nav .sub { position: absolute; top: 100%; left: 0; min-width: 240px; list-style: none; margin: 0; padding: 8px 0; background: var(--bg); border: 1px solid var(--text); opacity: 0; visibility: hidden; transition: opacity var(--t-fast) var(--ease), visibility var(--t-fast); }
+.nav .sub { position: absolute; top: 100%; left: 0; min-width: 240px; list-style: none; margin: 0; padding: 8px 0; background: var(--bg); border: 1px solid var(--text); border-radius: 16px; opacity: 0; visibility: hidden; transition: opacity var(--t-fast) var(--ease), visibility var(--t-fast); }
 .nav .has-sub:hover .sub, .nav .has-sub:focus-within .sub { opacity: 1; visibility: visible; }
 .header-cta { display: flex; align-items: center; gap: 14px; }
-.header-cta .btn { min-height: 44px; padding: 0 20px; font-size: 0.92rem; }
-.menu-toggle { display: none; background: none; border: 1px solid var(--text); min-height: 44px; padding: 0 18px; font: 600 0.92rem/1 var(--font-head); cursor: pointer; }
+.header-cta .btn { min-height: 44px; padding: 0 22px; font-size: 0.92rem; border-radius: 999px; }
+.menu-toggle { display: none; background: none; border: 1px solid var(--text); border-radius: 999px; min-height: 44px; padding: 0 18px; font: 600 0.92rem/1 var(--font-head); cursor: pointer; }
 .nav .mobile-cta { display: none; }
 @media (max-width: 1100px) { .header-cta .btn { display: none; } }
 @media (max-width: 960px) {
@@ -166,7 +168,7 @@ h3 { font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.01em; }
   .nav.open { display: flex; }
   .nav > ul { flex-direction: column; gap: 0; }
   .nav a { font-size: 1.9rem; letter-spacing: -0.02em; padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .nav .sub { position: static; opacity: 1; visibility: visible; background: none; border: 0; padding: 0 0 0 20px; }
+  .nav .sub { position: static; opacity: 1; visibility: visible; background: none; border: 0; border-radius: 0; padding: 0 0 0 20px; }
   .nav .sub a { font-size: 1.1rem; letter-spacing: 0; color: var(--text-2); }
   .nav .mobile-cta { display: grid; gap: 12px; margin-top: 28px; }
 }
@@ -175,6 +177,15 @@ h3 { font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.01em; }
 .hero { position: relative; min-height: calc(100svh - var(--header-h)); display: grid; align-items: end; overflow: hidden; isolation: isolate; }
 .hero__media, .hero__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero__media { z-index: -2; }
+/* Tidsläge: bara huvudbilden växlar. Finns ingen egen bild för läget (heroBilder i site.ts)
+   simuleras det med filter på grundbilden. */
+.hero__media img { transition: opacity 1000ms var(--ease), filter 1000ms var(--ease); }
+.hero__media img.alt { opacity: 0; }
+html[data-tid='dag'] .hero__media img.alt-dag, html[data-tid='natt'] .hero__media img.alt-natt { opacity: 1; }
+html[data-tid='dag'] .hero__media:not([data-egen-dag]) img.night { filter: brightness(1.6) saturate(.82) contrast(.9); }
+html[data-tid='natt'] .hero__media:not([data-egen-natt]) img.night { filter: brightness(.5) saturate(.8) contrast(1.05); }
+.hero .spot__glow, .hero .spot__lines { transition: opacity 1000ms var(--ease); }
+html[data-tid='dag'] .hero .spot__glow, html[data-tid='dag'] .hero .spot__lines { opacity: 0; }
 .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgba(17,16,15,.86) 0%, rgba(17,16,15,.6) 36%, rgba(17,16,15,.1) 64%, rgba(17,16,15,0) 80%), linear-gradient(180deg, rgba(17,16,15,0) 50%, rgba(17,16,15,.85) 100%); }
 .hero__content { padding-block: 18vh clamp(48px, 7vw, 88px); display: grid; gap: var(--s-4); justify-items: start; }
 .hero h1 { max-width: 12ch; }
@@ -274,9 +285,6 @@ h3 { font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.01em; }
 @media (max-width: 560px) {
   .projects .project, .projects--editorial .project:nth-child(n) { grid-column: span 12; }
 }
-.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--s-6); }
-.filters button { min-height: 44px; padding: 0 18px; border: 1px solid var(--line-strong); background: transparent; color: var(--text); cursor: pointer; font: 600 .92rem/1 var(--font-head); transition: background-color var(--t-fast), color var(--t-fast); }
-.filters button[aria-pressed='true'] { background: var(--text); color: var(--bg); border-color: var(--text); }
 
 /* ---------- Process ---------- */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px, 2.4vw, 40px); counter-reset: step; }
@@ -330,6 +338,9 @@ h3 { font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.01em; }
 /* ---------- Undersidor ---------- */
 .page-hero { position: relative; overflow: hidden; isolation: isolate; border-bottom: 1px solid var(--line); }
 .page-hero .wrap { padding-block: clamp(80px, 12vw, 160px) clamp(48px, 6vw, 88px); display: grid; gap: var(--s-4); justify-items: start; }
+.page-hero--tight { border-bottom: 0; }
+.page-hero--tight .wrap { padding-bottom: clamp(16px, 2vw, 24px); }
+.section--flush { padding-top: 0; }
 .page-hero h1 { font-size: clamp(2.6rem, 6.2vw, 5.6rem); max-width: 17ch; }
 .page-hero .eyebrow { margin: 0; }
 .page-hero--img { min-height: 78svh; display: grid; align-items: end; color: #efebe4; border-bottom: 0; background: #11100f; --text: #efebe4; --text-2: #c9c2b8; --text-3: #a9a298; --btn-bg: #efebe4; --btn-text: #161513; --line-strong: rgba(239,235,228,.5); --focus: #f0a24f; }
@@ -369,8 +380,6 @@ h3 { font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.01em; }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq .answer { padding: 0 0 28px; color: var(--text-2); max-width: 68ch; }
 
-.areas { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
-.areas li { padding: 6px 14px; border: 1px solid var(--line-strong); font-family: var(--font-head); font-size: .92rem; }
 
 .posts { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-6); }
 @media (max-width: 760px) { .posts { grid-template-columns: 1fr; } }
@@ -448,7 +457,7 @@ h3 { font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.01em; }
 .tid button:last-child { border-right: 0; }
 .tid button[aria-pressed='true'] { background: var(--text); color: var(--bg); }
 .hero .tid { position: absolute; right: var(--gutter); bottom: clamp(48px, 7vw, 88px); z-index: 2; }
-@media (max-width: 720px) { .hero .tid { display: none; } }
+@media (max-width: 720px) { .hero .tid { top: 16px; bottom: auto; } .hero .tid__label { display: none; } }
 
 /* ---------- Mobil snabbkontakt ---------- */
 .mobile-callbar { display: none; }

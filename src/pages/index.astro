@@ -4,7 +4,7 @@ import CtaBand from '../components/CtaBand.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import SpotLayers from '../components/SpotLayers.astro';
 import TidVal from '../components/TidVal.astro';
-import { services, projects, process, testimonials, guides, img, pressPdf } from '../data/site';
+import { services, projects, process, testimonials, guides, heroBilder, img, pressPdf } from '../data/site';
 
 const featured = ['tradgard-naset-i-goteborg', 'tradgard-orgryte-i-goteborg', 'brf-ojersjo-partille', 'bakat-frolunda-torg', 'interiorbelysning-villa-vassingso-i-onsala']
   .map((s) => projects.find((p) => p.slug === s)!)
@@ -18,7 +18,7 @@ const featured = ['tradgard-naset-i-goteborg', 'tradgard-orgryte-i-goteborg', 'b
 >
   <!-- HERO -->
   <section class="hero dark spot" aria-labelledby="hero-rubrik">
-    <div class="hero__media">
+    <div class="hero__media" data-egen-dag={heroBilder.dag ? '' : undefined} data-egen-natt={heroBilder.natt ? '' : undefined}>
       <img
         class="night"
         src={img('2026/10/Dragarbild-scaled-1-1536x1152.webp')}
@@ -29,6 +29,8 @@ const featured = ['tradgard-naset-i-goteborg', 'tradgard-orgryte-i-goteborg', 'b
         width="2560"
         height="1920"
       />
+      {heroBilder.dag && <img class="alt alt-dag" src={img(heroBilder.dag)} alt="" aria-hidden="true" loading="lazy" decoding="async" />}
+      {heroBilder.natt && <img class="alt alt-natt" src={img(heroBilder.natt)} alt="" aria-hidden="true" loading="lazy" decoding="async" />}
     </div>
     <SpotLayers variant="tradgard" />
     <div class="wrap hero__content">

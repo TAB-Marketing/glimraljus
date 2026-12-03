@@ -1,9 +1,9 @@
 ---
 import { img } from '../data/site';
-interface Props { eyebrow?: string; title: string; lead?: string; image?: string; imageAlt?: string; crumbs?: { label: string; href: string }[] }
-const { eyebrow, title, lead, image, imageAlt = '', crumbs } = Astro.props;
+interface Props { eyebrow?: string; title: string; lead?: string; image?: string; imageAlt?: string; crumbs?: { label: string; href: string }[]; tight?: boolean }
+const { eyebrow, title, lead, image, imageAlt = '', crumbs, tight = false } = Astro.props;
 ---
-<section class:list={['page-hero', image && 'page-hero--img']}>
+<section class:list={['page-hero', image && 'page-hero--img', tight && 'page-hero--tight']}>
   {image && <img class="bg" src={img(image)} alt={imageAlt} fetchpriority="high" />}
   <div class="wrap">
     {crumbs && (

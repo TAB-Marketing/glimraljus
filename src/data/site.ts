@@ -22,6 +22,11 @@ export const contact = {
   facebook: 'https://facebook.com/Glimra-Ljusdesign-103935878361321',
 };
 
+// Huvudbilder för tidsläget. Skymning är grundbilden i index.astro. Saknas dag eller natt simuleras
+// de med filter. Lägg in riktiga bilder på samma trädgård här (sökväg som för övriga bilder)
+// så fadar sajten mellan dem i stället.
+export const heroBilder: { dag?: string; natt?: string } = {};
+
 export const nav = [
   {
     label: 'Tjänster',
@@ -38,10 +43,6 @@ export const nav = [
   { label: 'Kontakt', href: '/kontakt/' },
 ];
 
-export const areas = [
-  'Kungsbacka', 'Kullavik', 'Särö', 'Hovås', 'Askim', 'Västra Frölunda', 'Göteborg', 'Örgryte',
-  'Torslanda', 'Kungälv', 'Ale', 'Stenungsund', 'Lerum', 'Mölnlycke', 'Kinna', 'Varberg', 'Partille',
-];
 
 export const pressPdf = img('2026/10/glimra-ljusdesign-i-allt-om-tradgard-pdf.pdf');
 
