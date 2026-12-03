@@ -2,8 +2,8 @@
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import TidVal from '../components/TidVal.astro';
-import { services, projects, process, testimonials, guides, heroBilder, img, pressPdf } from '../data/site';
+import LjusReglage from '../components/LjusReglage.astro';
+import { services, projects, process, testimonials, guides, img, pressPdf } from '../data/site';
 
 const featured = ['tradgard-naset-i-goteborg', 'tradgard-orgryte-i-goteborg', 'brf-ojersjo-partille', 'bakat-frolunda-torg', 'interiorbelysning-villa-vassingso-i-onsala']
   .map((s) => projects.find((p) => p.slug === s)!)
@@ -18,7 +18,7 @@ const featured = ['tradgard-naset-i-goteborg', 'tradgard-orgryte-i-goteborg', 'b
 >
   <!-- HERO -->
   <section class="hero dark" aria-labelledby="hero-rubrik">
-    <div class="hero__media" data-egen-dag={heroBilder.dag ? '' : undefined} data-egen-natt={heroBilder.natt ? '' : undefined}>
+    <div class="hero__media">
       <img
         class="unlit"
         src="/bilder/tradgard-slackt.webp"
@@ -40,11 +40,9 @@ const featured = ['tradgard-naset-i-goteborg', 'tradgard-orgryte-i-goteborg', 'b
         width="2560"
         height="1920"
       />
-      {heroBilder.dag && <img class="alt alt-dag" src={img(heroBilder.dag)} alt="" aria-hidden="true" loading="lazy" decoding="async" />}
-      {heroBilder.natt && <img class="alt alt-natt" src={img(heroBilder.natt)} alt="" aria-hidden="true" loading="lazy" decoding="async" />}
     </div>
     <div class="wrap hero__content">
-      <h1 id="hero-rubrik">Låt trädgården glimra när mörkret faller</h1>
+      <h1 id="hero-rubrik">Låt trädgården<br />glimra när<br />mörkret faller</h1>
       <div class="hero__foot">
         <p class="lead">
           Ljusdesign för trädgård, fasad och hem. Av ljusdesignern Kristina Karlberg, med provbelysning på plats innan något installeras.
@@ -53,7 +51,7 @@ const featured = ['tradgard-naset-i-goteborg', 'tradgard-orgryte-i-goteborg', 'b
           <a class="btn btn--primary" href="/kontakt/">Boka kostnadsfritt telefonmöte <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn--ghost" href="/projekt/">Se projekten <span class="arrow" aria-hidden="true">→</span></a>
         </div>
-        <TidVal />
+        <LjusReglage />
       </div>
     </div>
   </section>

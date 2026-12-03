@@ -22,11 +22,6 @@ export const contact = {
   facebook: 'https://facebook.com/Glimra-Ljusdesign-103935878361321',
 };
 
-// Huvudbilder för tidsläget. Skymning är grundbilden i index.astro. Saknas dag eller natt simuleras
-// de med filter. Lägg in riktiga bilder på samma trädgård här (sökväg som för övriga bilder)
-// så fadar sajten mellan dem i stället.
-export const heroBilder: { dag?: string; natt?: string } = {};
-
 export const nav = [
   {
     label: 'Tjänster',

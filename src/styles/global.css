@@ -185,7 +185,7 @@ h3 { font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.02em; }
 .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgba(21, 19, 15, 0.62) 0%, rgba(21, 19, 15, 0.34) 34%, rgba(21, 19, 15, 0) 62%), linear-gradient(180deg, rgba(21, 19, 15, 0.42) 0%, rgba(21, 19, 15, 0) 22%, rgba(21, 19, 15, 0) 52%, rgba(21, 19, 15, 0.66) 100%); }
 .hero__content { min-height: 100svh; display: grid; grid-template-rows: 1fr auto; gap: var(--s-5); padding-block: calc(var(--header-h) + clamp(20px, 4svh, 48px)) clamp(20px, 2.2vw, 32px); }
 /* Rubriken skalar mot både bredd och höjd, så att text och knappar alltid ryms på första skärmen */
-.hero h1 { font-weight: 560; font-size: clamp(2.75rem, min(6.6vw, 13svh), 8rem); line-height: 0.93; letter-spacing: -0.055em; max-width: 14ch; color: var(--cream); text-wrap: balance; }
+.hero h1 { font-weight: 560; font-size: clamp(2.75rem, min(6.6vw, 13svh), 8rem); line-height: 0.93; letter-spacing: -0.055em; max-width: none; color: var(--cream); }
 .hero__foot { display: grid; gap: var(--s-5); justify-items: start; }
 .hero .lead { color: #fff; font-size: clamp(1.02rem, 1.12vw, 1.15rem); line-height: 1.36; max-width: 37ch; margin: 0; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -200,25 +200,18 @@ h3 { font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.02em; }
   .hero .btn { min-width: 0; flex: 1 1 auto; }
 }
 
-/* Tidsläge: bara huvudbilden växlar. Finns ingen egen bild för läget (heroBilder i site.ts)
-   simuleras det med filter på grundbilden. */
-.hero__media img { transition: opacity 1000ms var(--ease), filter 1000ms var(--ease); }
-.hero__media img.alt { opacity: 0; }
-/* Släckt trädgård i botten. Det tända fotot tonas in ovanpå när sidan har laddat (site.js sätter .is-lit).
-   Utan JavaScript visas det tända fotot direkt. */
-.js .hero__media img.night { opacity: 0; }
-.js .hero.is-lit .hero__media img.night { opacity: 1; transition: opacity 2600ms cubic-bezier(0.4, 0, 0.2, 1), filter 1000ms var(--ease); }
-html[data-tid='dag'] .hero__media img.alt-dag, html[data-tid='natt'] .hero__media img.alt-natt { opacity: 1; }
-html[data-tid='dag'] .hero__media:not([data-egen-dag]) img.night, html[data-tid='dag'] .hero__media:not([data-egen-dag]) img.unlit { filter: brightness(1.45) saturate(0.85) contrast(0.92); }
-html[data-tid='natt'] .hero__media:not([data-egen-natt]) img.night, html[data-tid='natt'] .hero__media:not([data-egen-natt]) img.unlit { filter: brightness(0.5) saturate(0.8) contrast(1.05); }
-.tid { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.02em; text-transform: uppercase; }
-.tid__btns { display: inline-flex; border: 1px solid var(--line-strong); }
-.tid button { min-height: 44px; padding: 0 12px; background: transparent; border: 0; border-right: 1px solid var(--line-strong); color: var(--text); font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; transition: background-color var(--t-fast), color var(--t-fast); }
-.tid button:last-child { border-right: 0; }
-.tid button:hover { background: rgba(251, 232, 204, 0.16); }
-.tid button[aria-pressed='true'] { background: var(--text); color: var(--btn-text); }
-@media (min-width: 900px) { .hero .tid { position: absolute; right: var(--gutter); bottom: clamp(20px, 2.2vw, 32px); } }
-@media (max-width: 899px) { .hero .tid__label { display: none; } .hero .tid button { min-height: 40px; } }
+/* Släckt trädgård i botten, tänt foto ovanpå. Sidan startar släckt och tänds när det tända fotot har laddat
+   (site.js sätter .is-lit). Reglaget Släck/Tänd växlar samma klass. Utan JavaScript visas det tända fotot direkt. */
+.js .hero__media img.night { opacity: 0; transition: opacity 1400ms cubic-bezier(0.4, 0, 0.2, 1); }
+.js .hero.is-lit .hero__media img.night { opacity: 1; transition-duration: 2600ms; }
+.ljus { display: none; font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.02em; text-transform: uppercase; }
+.js .ljus { display: inline-flex; }
+.ljus__btns { display: inline-flex; border: 1px solid var(--line-strong); }
+.ljus button { min-height: 44px; min-width: 76px; padding: 0 16px; background: transparent; border: 0; border-right: 1px solid var(--line-strong); color: var(--text); font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; transition: background-color var(--t-fast), color var(--t-fast); }
+.ljus button:last-child { border-right: 0; }
+.ljus button:hover { background: rgba(251, 232, 204, 0.16); }
+.ljus button[aria-pressed='true'] { background: var(--text); color: var(--btn-text); }
+@media (min-width: 900px) { .hero .ljus { position: absolute; right: var(--gutter); bottom: clamp(20px, 2.2vw, 32px); } }
 
 /* ---------- Statement ---------- */
 .statement { font-family: var(--font-head); font-weight: 500; font-size: clamp(2rem, 4.6vw, 4.6rem); line-height: 1; max-width: 21ch; letter-spacing: -0.045em; margin: 0; }

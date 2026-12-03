@@ -18,15 +18,24 @@
     header.classList.add('is-solid');
   }
 
-  // Startsidan: trädgården är släckt när man kommer in och tänds när det tända fotot har laddat
+  // Startsidan: trädgården är släckt när man kommer in och tänds när det tända fotot har laddat.
+  // Reglaget Släck/Tänd växlar sedan mellan bilderna.
   const litHero = hero && hero.querySelector('.hero__media img.night');
   if (litHero) {
-    const tand = () => setTimeout(() => hero.classList.add('is-lit'), reduce ? 0 : 700);
+    const knappar = [...hero.querySelectorAll('[data-ljus]')];
+    let timer;
+    const satt = (pa) => {
+      clearTimeout(timer);
+      hero.classList.toggle('is-lit', pa);
+      knappar.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.ljus === 'pa') === pa)));
+    };
+    const tand = () => { timer = setTimeout(() => satt(true), reduce ? 0 : 700); };
     if (litHero.complete) tand();
     else {
       litHero.addEventListener('load', tand, { once: true });
       litHero.addEventListener('error', tand, { once: true });
     }
+    knappar.forEach((b) => b.addEventListener('click', () => satt(b.dataset.ljus === 'pa')));
   }
 
   // Scrollytelling: dimmern följer scroll-positionen 0–100 %
@@ -57,24 +66,6 @@
       update();
     }
   }
-  // Tidsläge: byter bara huvudbilden. Auto följer klockan, annars gäller besökarens val (sparas bara i den egna webbläsaren)
-  const tidKnappar = [...document.querySelectorAll('[data-tid-val]')];
-  const upplost = (m) => {
-    if (m !== 'auto') return m;
-    const h = new Date().getHours();
-    return h >= 7 && h < 17 ? 'dag' : h >= 17 && h < 21 ? 'skymning' : 'natt';
-  };
-  const lasTid = () => { try { return localStorage.getItem('glimra-tid') || 'auto'; } catch { return 'auto'; } };
-  const sattTid = (m) => {
-    root.dataset.tid = upplost(m);
-    tidKnappar.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tidVal === m)));
-  };
-  sattTid(lasTid());
-  tidKnappar.forEach((b) => b.addEventListener('click', () => {
-    try { localStorage.setItem('glimra-tid', b.dataset.tidVal); } catch {}
-    sattTid(b.dataset.tidVal);
-  }));
-
   // Mobilmeny
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.getElementById('huvudmeny');
