@@ -254,13 +254,21 @@ html[data-tid='natt'] .hero__media:not([data-egen-natt]) img.night { filter: bri
 .dimmer__value { font-size: 0.8rem; font-variant-numeric: tabular-nums; min-width: 3.6em; text-align: center; }
 .dimmer__label { font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; writing-mode: vertical-rl; transform: rotate(180deg); color: rgba(251, 232, 204, 0.8); }
 .story__meta { position: absolute; left: 0; bottom: 0; right: 0; padding: 16px 20px; background: linear-gradient(0deg, rgba(11, 10, 8, 0.85), transparent); color: #fbe8cc; font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.02em; text-transform: uppercase; display: flex; justify-content: space-between; gap: 16px; }
+/* Mobil: fotot ligger fast under menyn och stegen rullar förbi under det, ett i taget.
+   Inga kort ovanpå bilden, så att man ser lamporna tändas. */
 @media (max-width: 900px) {
   .story__grid { grid-template-columns: 1fr; gap: 0; }
-  .story__stage { grid-row: 1; height: 72svh; z-index: 0; padding-block: 12px; }
+  .story__stage { grid-row: 1; height: 42svh; z-index: 2; padding-block: 12px; background: var(--bg); display: block; }
   .story__frame { height: 100%; width: 100%; aspect-ratio: auto; }
-  .story__steps { padding-block: 6vh 14vh; gap: 28vh; position: relative; z-index: 1; }
-  .story__step { background: var(--surface); padding: 24px; border: 1px solid var(--text); display: grid; gap: var(--s-3); }
-  .story__step h3, .story__step p { margin: 0; }
+  .story__frame img { object-position: 50% 24%; }
+  .dimmer { right: 10px; gap: 8px; padding: 10px 8px; }
+  .dimmer__track { height: 96px; }
+  .story__meta { padding: 12px 14px; font-size: 0.66rem; white-space: nowrap; }
+  .story__steps { position: relative; z-index: 1; }
+  .story__step { min-height: 58svh; display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-3) 0 var(--s-6); border-top: 1px solid var(--text); }
+  .story__step:first-child { border-top: 0; }
+  .story__step h3 { margin: var(--s-3) 0 0; }
+  .story__step p { margin: 0; }
 }
 
 /* ---------- Tjänster som lista ---------- */
