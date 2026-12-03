@@ -20,6 +20,17 @@ const featured = ['tradgard-naset-i-goteborg', 'tradgard-orgryte-i-goteborg', 'b
   <section class="hero dark" aria-labelledby="hero-rubrik">
     <div class="hero__media" data-egen-dag={heroBilder.dag ? '' : undefined} data-egen-natt={heroBilder.natt ? '' : undefined}>
       <img
+        class="unlit"
+        src="/bilder/tradgard-slackt.webp"
+        srcset="/bilder/tradgard-slackt-1024.webp 1024w, /bilder/tradgard-slackt.webp 2048w"
+        sizes="100vw"
+        alt=""
+        aria-hidden="true"
+        fetchpriority="high"
+        width="2048"
+        height="1536"
+      />
+      <img
         class="night"
         src={img('2026/10/Dragarbild-scaled-1-1536x1152.webp')}
         srcset={`${img('2026/10/Dragarbild-scaled-1-768x576.webp', true)} 768w, ${img('2026/10/Dragarbild-scaled-1-1024x768.webp', true)} 1024w, ${img('2026/10/Dragarbild-scaled-1-1536x1152.webp', true)} 1536w, ${img('2026/10/Dragarbild-scaled-1-2048x1536.webp', true)} 2048w, ${img('2026/10/Dragarbild-scaled-1.webp')} 2560w`}

@@ -18,6 +18,17 @@
     header.classList.add('is-solid');
   }
 
+  // Startsidan: trädgården är släckt när man kommer in och tänds när det tända fotot har laddat
+  const litHero = hero && hero.querySelector('.hero__media img.night');
+  if (litHero) {
+    const tand = () => setTimeout(() => hero.classList.add('is-lit'), reduce ? 0 : 700);
+    if (litHero.complete) tand();
+    else {
+      litHero.addEventListener('load', tand, { once: true });
+      litHero.addEventListener('error', tand, { once: true });
+    }
+  }
+
   // Scrollytelling: dimmern följer scroll-positionen 0–100 %
   const story = document.querySelector('[data-story]');
   if (story) {

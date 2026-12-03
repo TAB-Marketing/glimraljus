@@ -204,9 +204,13 @@ h3 { font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.02em; }
    simuleras det med filter på grundbilden. */
 .hero__media img { transition: opacity 1000ms var(--ease), filter 1000ms var(--ease); }
 .hero__media img.alt { opacity: 0; }
+/* Släckt trädgård i botten. Det tända fotot tonas in ovanpå när sidan har laddat (site.js sätter .is-lit).
+   Utan JavaScript visas det tända fotot direkt. */
+.js .hero__media img.night { opacity: 0; }
+.js .hero.is-lit .hero__media img.night { opacity: 1; transition: opacity 2600ms cubic-bezier(0.4, 0, 0.2, 1), filter 1000ms var(--ease); }
 html[data-tid='dag'] .hero__media img.alt-dag, html[data-tid='natt'] .hero__media img.alt-natt { opacity: 1; }
-html[data-tid='dag'] .hero__media:not([data-egen-dag]) img.night { filter: brightness(1.45) saturate(0.85) contrast(0.92); }
-html[data-tid='natt'] .hero__media:not([data-egen-natt]) img.night { filter: brightness(0.5) saturate(0.8) contrast(1.05); }
+html[data-tid='dag'] .hero__media:not([data-egen-dag]) img.night, html[data-tid='dag'] .hero__media:not([data-egen-dag]) img.unlit { filter: brightness(1.45) saturate(0.85) contrast(0.92); }
+html[data-tid='natt'] .hero__media:not([data-egen-natt]) img.night, html[data-tid='natt'] .hero__media:not([data-egen-natt]) img.unlit { filter: brightness(0.5) saturate(0.8) contrast(1.05); }
 .tid { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.02em; text-transform: uppercase; }
 .tid__btns { display: inline-flex; border: 1px solid var(--line-strong); }
 .tid button { min-height: 44px; padding: 0 12px; background: transparent; border: 0; border-right: 1px solid var(--line-strong); color: var(--text); font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; transition: background-color var(--t-fast), color var(--t-fast); }
