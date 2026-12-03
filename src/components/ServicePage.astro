@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import CtaBand from './CtaBand.astro';
+import Quotes from './Quotes.astro';
+import ProjectCard from './ProjectCard.astro';
+import { img, projects, testimonials } from '../data/site';
+
+interface Price { name: string; amount: string; unit?: string; text: string; hl?: boolean }
+interface Props {
+  seoTitle: string;
+  description: string;
+  eyebrow: string;
+  title: string;
+  lead: string;
+  heroImage: string;
+  heroAlt: string;
+  introTitle: string;
+  intro: string[];
+  listTitle: string;
+  list: string[];
+  sideImage: string;
+  sideAlt: string;
+  prices: Price[];
+  gallery?: { src: string; alt: string }[];
+  projectSlugs: string[];
+  quotes: (keyof typeof testimonials)[];
+}
+const p = Astro.props;
+const related = projects.filter((x) => p.projectSlugs.includes(x.slug));
+---
+<Base title={p.seoTitle} description={p.description} image={p.heroImage} imageAlt={p.heroAlt}>
+  <PageHero
+    eyebrow={p.eyebrow}
+    title={p.title}
+    lead={p.lead}
+    image={p.heroImage}
+    imageAlt={p.heroAlt}
+    crumbs={[{ label: 'Tjänster', href: '/tjanster/' }]}
+  >
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="/kontakt/">Boka kostnadsfritt telefonmöte <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap split split--wide-text">
+      <div class="split__body reveal">
+        <h2>{p.introTitle}</h2>
+        {p.intro.map((t, i) => <p class={i === 0 ? 'lead' : undefined}>{t}</p>)}
+        <h3 style="margin-top:12px">{p.listTitle}</h3>
+        <ul class="checklist">{p.list.map((l) => <li>{l}</li>)}</ul>
+      </div>
+      <div class="split__media reveal">
+        <img src={img(p.sideImage)} alt={p.sideAlt} loading="lazy" width="768" height="960" />
+      </div>
+    </div>
+  </section>
+
+  <slot name="extra" />
+
+  <section class="section sand">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Upplägg & pris</p>
+        <h2>Välj den hjälp som passar</h2>
+        <p class="muted" style="margin:0">Alla priser inkl. moms. Osäker på vad du behöver? Börja med ett kostnadsfritt telefonmöte.</p>
+      </div>
+      <div class="prices">
+        {p.prices.map((x) => (
+          <div class:list={['price', 'reveal', x.hl && 'price--hl']}>
+            <h3>{x.name}</h3>
+            <p class="price__amount" style="margin:0">{x.amount} {x.unit && <small>{x.unit}</small>}</p>
+            <p class="muted" style="margin:0">{x.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {p.gallery && (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="eyebrow">Inspiration</p><h2>Exempel på ljussättning</h2></div>
+        <div class="gallery">
+          {p.gallery.map((g) => (
+            <figure><img src={img(g.src)} alt={g.alt} loading="lazy" /><figcaption>{g.alt}</figcaption></figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {related.length > 0 && (
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head section-head--split reveal">
+          <div><p class="eyebrow">Projekt</p><h2>Relaterade uppdrag</h2></div>
+          <a class="link-arrow" href="/projekt/">Alla projekt →</a>
+        </div>
+        <div class="projects">{related.map((x) => <ProjectCard p={x} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <Quotes keys={p.quotes} />
+  <CtaBand />
+</Base>

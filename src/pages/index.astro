@@ -1,0 +1,184 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Quotes from '../components/Quotes.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import { services, projects, process, contact, img, pressPdf } from '../data/site';
+---
+<Base
+  title="Ljusdesigner i Göteborg | Glimra Ljusdesign"
+  description="Glimra Ljusdesign skapar skräddarsydd belysning för hem, trädgård och företag i Göteborg och Västsverige. Ljusrådgivning från 3 000 kr – boka ett kostnadsfritt telefonmöte."
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__img">
+      <img
+        src={img('2026/10/ljusdesign-villa-tradgard-skymning.webp')}
+        alt="Villa i skymningen där fasaden, buskar och träd i trädgården lyses upp av varmt ljus."
+        fetchpriority="high"
+        width="850"
+        height="567"
+      />
+    </div>
+    <div class="wrap hero__content">
+      <p class="eyebrow">Ljusdesign i Göteborg & Västsverige</p>
+      <h1>Vackert ljus i vardagen – <em class="serif">inne och ute</em></h1>
+      <p class="lead">
+        Glimra Ljusdesign är ljusdesignern Kristina Karlberg. Ljusrådgivning, belysningsplanering och
+        provbelysning på plats för hem, trädgårdar, företag och bostadsrättsföreningar.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="/kontakt/">Boka ljusrådgivning <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="/projekt/">Se projekt</a>
+      </div>
+      <div class="hero__meta">
+        <span>Kostnadsfritt telefonmöte</span>
+        <a href={contact.phoneHref}>{contact.phone}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAKTA: ersätter de generiska "Kreativ / Passion"-ikonerna med konkreta skäl -->
+  <section class="dark facts" aria-label="Varför Glimra">
+    <div class="wrap">
+      <ul>
+        <li><strong>Ljusdesigner & ljustekniker</strong>Utbildad, med mångårig erfarenhet</li>
+        <li><strong>Provbelysning på plats</strong>Se ljuset innan du köper</li>
+        <li><strong>Inte knuten till någon leverantör</strong>Armaturer som passar just ditt projekt</li>
+        <li><strong>Nätverk av elektriker</strong>Säker installation från idé till färdigt</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TJÄNSTER -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head section-head--split reveal">
+        <div>
+          <p class="eyebrow">Tjänster</p>
+          <h2>Rätt ljus från början – <em class="serif">och inga dyra felköp</em></h2>
+        </div>
+        <a class="link-arrow" href="/faq/">Vanliga frågor <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="cards">
+        {services.map((s) => (
+          <a class="card reveal" href={`/tjanster/${s.slug}/`}>
+            <div class="card__img"><img src={img(s.image)} alt={s.alt} loading="lazy" width="768" height="576" /></div>
+            <div class="card__body">
+              <h3>{s.title}</h3>
+              <p class="muted" style="margin:0">{s.short}</p>
+              <p class="card__price" style="margin:0">{s.price}</p>
+              <span class="card__more">Läs mer →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FÖRE / EFTER -->
+  <section class="section sand">
+    <div class="wrap split split--wide-text">
+      <div class="split__body reveal">
+        <p class="eyebrow">Före & efter</p>
+        <h2>Från mörker till en trädgård du <em class="serif">vill vara i</em></h2>
+        <p class="lead">
+          Oftast behövs inte mängder med armaturer. Det kan vara ett vackert träd, ett bergsparti eller en stenmur
+          som lyfts fram med rätt ljus – bländfritt, med rätt färgtemperatur och armaturer som tål kustklimat.
+        </p>
+        <p class="muted">Dra i reglaget för att jämföra.</p>
+        <a class="link-arrow" href="/tjanster/utomhusbelysning/">Om utomhusbelysning <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="reveal">
+        <BeforeAfter
+          before="2026/10/forebild2-berg-1024x1024.webp"
+          after="2026/10/efter-bild-berg-1-1024x1024.webp"
+          beforeAlt="Ett mörkt bergsparti före ljussättning."
+          afterAlt="Samma bergsparti med varmt släpljus som tar fram formationerna i berget."
+          label="Jämför bergspartiet före och efter ljussättning"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJEKT -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head section-head--split reveal">
+        <div>
+          <p class="eyebrow">Projekt</p>
+          <h2>Ett urval av uppdrag</h2>
+        </div>
+        <a class="link-arrow" href="/projekt/">Alla projekt <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="projects">
+        {projects.map((p) => <ProjectCard p={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section dark">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Så går det till</p>
+        <h2>Från första samtal till <em class="serif">färdig ljussättning</em></h2>
+      </div>
+      <ol class="steps">
+        {process.map((s) => (
+          <li class="reveal"><h3>{s.title}</h3><p>{s.text}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- OM -->
+  <section class="section">
+    <div class="wrap split">
+      <div class="portrait reveal">
+        <img
+          src={img('2026/10/ljusdesigner-kristina-karlberg-glimra-ljusdesign-768x1024.webp')}
+          alt="Kristina Karlberg, ljusdesigner och grundare av Glimra Ljusdesign."
+          loading="lazy"
+          width="768"
+          height="1024"
+        />
+        <p class="portrait__note">Baserad i Nya Varvet. Uppdrag inom ca 10 mil från Göteborg.</p>
+      </div>
+      <div class="split__body reveal">
+        <p class="eyebrow">Om Glimra</p>
+        <h2><em class="serif">”Människor ska kunna njuta av vackert ljus i sin vardag”</em></h2>
+        <p class="lead">
+          Glimra Ljusdesign drivs av Kristina Karlberg, ljusdesigner och utbildad ljustekniker med mångårig
+          erfarenhet från olika typer av belysningsprojekt.
+        </p>
+        <p>
+          Uppdragen kan handla om allt från en ljusrådgivning i hemmet till detaljerade belysningsplaneringar för
+          trädgårdar, nybyggnationer, butiker, kontor eller bostadsrättsföreningar. Kristina tycker om att kombinera
+          konstnärligt uttryck med tekniska lösningar – och samarbetar med elektriker, snickare, arkitekter och
+          trädgårdsmästare när det behövs.
+        </p>
+        <a class="btn btn--dark" href="/om-glimra-ljusdesign-i-goteborg/">Mer om Kristina</a>
+      </div>
+    </div>
+  </section>
+
+  <Quotes keys={['anders', 'maja', 'mia']} />
+
+  <!-- PRESS -->
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="press reveal">
+        <span class="press__label">Uppmärksammad i</span>
+        <div>
+          <p class="press__name" style="margin:0">Allt om trädgård</p>
+          <p class="muted" style="margin:4px 0 0">Reportage om hur Glimra arbetar med trädgårdsbelysning – färgtemperatur, spridningsvinklar och hänsyn till insekter och nattlevande djur.</p>
+        </div>
+        <a class="link-arrow" href={pressPdf} target="_blank" rel="noopener">Läs reportaget (PDF) <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

@@ -1,0 +1,13 @@
+---
+import { img } from '../data/site';
+interface Props { before: string; after: string; beforeAlt: string; afterAlt: string; label: string }
+const { before, after, beforeAlt, afterAlt, label } = Astro.props;
+---
+<div class="ba">
+  <img src={img(before)} alt={beforeAlt} loading="lazy" width="1024" height="1024" />
+  <img class="ba__after" src={img(after)} alt={afterAlt} loading="lazy" width="1024" height="1024" />
+  <span class="ba__tag ba__tag--before">Före</span>
+  <span class="ba__tag ba__tag--after">Efter</span>
+  <span class="ba__line" aria-hidden="true"></span>
+  <input type="range" min="0" max="100" value="50" aria-label={label} />
+</div>

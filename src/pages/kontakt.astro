@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { contact, img } from '../data/site';
+---
+<Base title="Kontakta Glimra Ljusdesign – ljusdesigner i Göteborg" description="Boka ljusrådgivning eller ett kostnadsfritt telefonmöte med ljusdesigner Kristina Karlberg. Ring 073-776 19 22 eller skicka en förfrågan.">
+  <PageHero eyebrow="Kontakt" title="Låt oss lysa upp <em class='serif'>ditt nästa projekt</em>" lead="Funderar du på att förnya belysningen hemma, på kontoret eller i trädgården? Berätta kort vad du vill ha hjälp med, så hör Kristina av sig – oftast med förslag på ett kostnadsfritt telefonmöte." />
+  <section class="section">
+    <div class="wrap split" style="align-items:start">
+      <!-- OBS: formuläret behöver kopplas till en mottagare (t.ex. WordPress-formulär, Formspree eller Netlify Forms) innan lansering. -->
+      <form class="form reveal" action="#" method="post" data-todo="koppla-formular">
+        <fieldset class="chips">
+          <legend>Vad gäller det?</legend>
+          {['Ljusrådgivning', 'Inomhus', 'Trädgård / fasad', 'Företag / butik', 'Bostadsrättsförening'].map((c) => (
+            <label><input type="checkbox" name="omrade" value={c} /><span>{c}</span></label>
+          ))}
+        </fieldset>
+        <div class="row">
+          <label>Namn<input name="namn" autocomplete="name" required /></label>
+          <label>Telefon<input name="telefon" type="tel" autocomplete="tel" /></label>
+        </div>
+        <label>E-post<input name="epost" type="email" autocomplete="email" required /></label>
+        <label>Meddelande<textarea name="meddelande" placeholder="T.ex. var projektet ligger, ungefär hur stort det är och när du vill komma igång."></textarea></label>
+        <label class="consent"><input type="checkbox" required /> <span>Jag godkänner att Glimra Ljusdesign sparar mina uppgifter för att kunna besvara min förfrågan. Läs mer i vår <a href="/integritetspolicy/">integritetspolicy</a>.</span></label>
+        <button class="btn btn--primary" type="submit">Skicka förfrågan <span class="arrow" aria-hidden="true">→</span></button>
+      </form>
+      <aside class="contact-card reveal">
+        <img src={img('2026/10/ljusdesigner-kristina-karlberg-glimra-ljusdesign-768x1024.webp')} alt="Kristina Karlberg, ljusdesigner på Glimra Ljusdesign." style="border-radius:22px;aspect-ratio:4/3;object-fit:cover;object-position:50% 25%;width:100%" />
+        <div class="item"><span>Ring</span><a href={contact.phoneHref}>{contact.phone}</a></div>
+        <div class="item"><span>Mejla</span><a href={`mailto:${contact.email}`}>{contact.email}</a></div>
+        <div class="item"><span>Adress</span><p>{contact.street}<br />{contact.zip} {contact.city}</p></div>
+        <p class="muted">Vi utgår från Nya Varvet i Göteborg och tar uppdrag i hela Västsverige. Inget projekt är för litet eller för stort.</p>
+      </aside>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,24 @@
+---
+import { contact } from '../data/site';
+interface Props { title?: string; text?: string }
+const {
+  title = 'Låt oss lysa upp ditt nästa projekt',
+  text = 'Inget projekt är för litet eller för stort. Börja med ett kostnadsfritt telefonmöte, så berättar Kristina hur hon kan hjälpa dig.',
+} = Astro.props;
+---
+<section class="section dark cta-band">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Kostnadsfritt telefonmöte</p>
+      <h2>{title}</h2>
+      <p class="lead" style="margin-top:18px">{text}</p>
+    </div>
+    <div class="cta-band__actions reveal">
+      <a class="btn btn--primary" href="/kontakt/">Boka ljusrådgivning <span class="arrow" aria-hidden="true">→</span></a>
+      <div class="cta-band__contact">
+        <a href={contact.phoneHref}>{contact.phone}</a>
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+      </div>
+    </div>
+  </div>
+</section>

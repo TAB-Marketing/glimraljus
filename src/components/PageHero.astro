@@ -1,0 +1,19 @@
+---
+import { img } from '../data/site';
+interface Props { eyebrow?: string; title: string; lead?: string; image?: string; imageAlt?: string; crumbs?: { label: string; href: string }[] }
+const { eyebrow, title, lead, image, imageAlt = '', crumbs } = Astro.props;
+---
+<section class:list={['page-hero', image && 'page-hero--img']}>
+  {image && <img class="bg" src={img(image)} alt={imageAlt} fetchpriority="high" />}
+  <div class="wrap">
+    {crumbs && (
+      <nav class="crumbs" aria-label="Brödsmulor">
+        <a href="/">Hem</a>{crumbs.map((c) => <> / <a href={c.href}>{c.label}</a></>)}
+      </nav>
+    )}
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1 set:html={title} />
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</section>

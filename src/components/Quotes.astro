@@ -1,0 +1,21 @@
+---
+import { testimonials } from '../data/site';
+interface Props { keys: (keyof typeof testimonials)[]; dark?: boolean; title?: string }
+const { keys, dark = false, title = 'Vad kunderna säger' } = Astro.props;
+---
+<section class:list={['section', dark ? 'dark' : 'sand']}>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Omdömen</p>
+      <h2>{title}</h2>
+    </div>
+    <div class="quotes">
+      {keys.map((k) => (
+        <figure class="quote reveal">
+          <blockquote>{testimonials[k].quote}</blockquote>
+          <figcaption>{testimonials[k].name}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

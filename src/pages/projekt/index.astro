@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { projects } from '../../data/site';
+const cats = ['Alla', ...new Set(projects.map((p) => p.category))];
+---
+<Base title="Projekt – ljusdesign i Göteborg | Glimra Ljusdesign" description="Ett urval av Glimra Ljusdesigns projekt: villor, trädgårdar, fasader, butiker och bostadsrättsföreningar i Göteborgsregionen." image="2026/10/naset-4-scaled-1-768x1024.webp">
+  <PageHero eyebrow="Projekt" title="Ett urval av uppdrag" lead="Skapa ett vackert hem, en inspirerande arbetsplats eller en stämningsfull trädgård som välkomnar dig hem. Här är några exempel på hur ljus kan lyfta en miljö." />
+  <section class="section">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Filtrera projekt">
+        {cats.map((c, i) => <button type="button" data-filter={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
+      </div>
+      <div class="projects" id="projektlista">
+        {projects.map((p) => <ProjectCard p={p} />)}
+      </div>
+    </div>
+  </section>
+  <CtaBand title="Har du ett projekt på gång?" />
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      document.querySelectorAll<HTMLElement>('#projektlista .project').forEach((card) => {
+        card.hidden = b.dataset.filter !== 'Alla' && card.dataset.cat !== b.dataset.filter;
+      });
+    }));
+  </script>
+</Base>

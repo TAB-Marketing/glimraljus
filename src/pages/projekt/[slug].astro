@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { projects, testimonials, img, type Project } from '../../data/site';
+
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Project };
+const quote = Object.values(testimonials).find((t) => t.project === p.slug);
+const others = projects.filter((x) => x.slug !== p.slug).slice(0, 3);
+---
+<Base title={`${p.seoTitle} | Glimra Ljusdesign`} description={`${p.kicker}: ${p.lead}`} image={p.card} imageAlt={p.cardAlt} type="article">
+  <PageHero
+    eyebrow={`${p.category} · ${p.place}`}
+    title={p.title}
+    lead={p.kicker}
+    image={p.photos[0].src}
+    imageAlt={p.photos[0].alt}
+    crumbs={[{ label: 'Projekt', href: '/projekt/' }]}
+  />
+  <section class="section">
+    <div class="wrap narrow">
+      <p class="lead reveal">{p.lead}</p>
+      <div class="prose reveal">{p.body.map((t) => <p>{t}</p>)}</div>
+      <dl class="credits">
+        {p.credits.map((c) => <div><dt>{c.label}</dt><dd>{c.value}</dd></div>)}
+      </dl>
+      {quote && (
+        <figure class="quote quote--big reveal" style="margin-top:40px">
+          <blockquote>{quote.quote}</blockquote>
+          <figcaption>{quote.name}</figcaption>
+        </figure>
+      )}
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="gallery">
+        {p.photos.map((ph) => (
+          <figure><img src={img(ph.src)} alt={ph.alt} loading="lazy" /><figcaption>{ph.alt}</figcaption></figure>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section sand">
+    <div class="wrap">
+      <div class="section-head section-head--split reveal">
+        <div><p class="eyebrow">Fler projekt</p><h2>Fortsätt titta</h2></div>
+        <a class="link-arrow" href="/projekt/">Alla projekt →</a>
+      </div>
+      <div class="projects">{others.map((x) => <ProjectCard p={x} />)}</div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

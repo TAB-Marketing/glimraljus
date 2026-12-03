@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { posts, img } from '../data/site';
+
+// Inläggen ligger direkt under roten, precis som på nuvarande WordPress-sajt.
+export function getStaticPaths() {
+  return posts.map((p) => ({ params: { post: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+---
+<Base title={`${p.title} | Glimra Ljusdesign`} description={p.excerpt} image={p.image} imageAlt={p.alt} type="article">
+  <PageHero eyebrow={p.dateLabel} title={p.title} crumbs={[{ label: 'Nyheter', href: '/nyheter/' }]} />
+  <article class="section">
+    <div class="wrap narrow">
+      <img src={img(p.image)} alt={p.alt} style="border-radius:22px;max-height:640px;object-fit:cover;width:100%;margin-bottom:40px" />
+      <div class="prose">{p.body.map((t) => <p>{t}</p>)}</div>
+      <p style="margin-top:32px"><a class="btn btn--dark" href="/kontakt/">Boka ljuskonsultation</a></p>
+    </div>
+  </article>
+  <CtaBand />
+</Base>
