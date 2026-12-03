@@ -1,0 +1,16 @@
+---
+// Tidsläge: besökaren väljer hur sajten ser ut (Auto följer klockan).
+// Logiken ligger i public/js/site.js, den första inställningen sätts av inline-skriptet i Base.astro.
+const lagen = [
+  ['auto', 'Auto'],
+  ['dag', 'Dag'],
+  ['skymning', 'Skymning'],
+  ['natt', 'Natt'],
+];
+---
+<div class="tid" role="group" aria-label="Tid på dygnet">
+  <span class="tid__label">Tid på dygnet</span>
+  <span class="tid__btns">
+    {lagen.map(([v, l]) => <button type="button" data-tid-val={v} aria-pressed="false">{l}</button>)}
+  </span>
+</div>

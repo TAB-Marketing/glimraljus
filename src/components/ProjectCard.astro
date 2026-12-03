@@ -10,5 +10,8 @@ const { p } = Astro.props;
     <span class="project__cat">{p.category} · {p.place}</span>
     <span class="project__title">{p.title}</span>
     <span class="project__place">{p.kicker}</span>
+    {p.facts && (
+      <span class="project__facts">{p.facts.map((f) => <span>{f}</span>)}</span>
+    )}
   </span>
 </a>

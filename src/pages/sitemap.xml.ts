@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { projects, posts } from '../data/site';
+import { projects, posts, guides } from '../data/site';
 
 const paths = [
   '/',
@@ -9,6 +9,8 @@ const paths = [
   '/tjanster/utomhusbelysning/',
   '/projekt/',
   ...projects.map((p) => `/projekt/${p.slug}/`),
+  '/guider/',
+  ...guides.map((g) => `/guider/${g.slug}/`),
   '/om-glimra-ljusdesign-i-goteborg/',
   '/nyheter/',
   ...posts.map((p) => `/${p.slug}/`),

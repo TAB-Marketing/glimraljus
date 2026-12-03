@@ -46,6 +46,24 @@
       update();
     }
   }
+  // Tidsläge: byter bara huvudbilden. Auto följer klockan, annars gäller besökarens val (sparas bara i den egna webbläsaren)
+  const tidKnappar = [...document.querySelectorAll('[data-tid-val]')];
+  const upplost = (m) => {
+    if (m !== 'auto') return m;
+    const h = new Date().getHours();
+    return h >= 7 && h < 17 ? 'dag' : h >= 17 && h < 21 ? 'skymning' : 'natt';
+  };
+  const lasTid = () => { try { return localStorage.getItem('glimra-tid') || 'auto'; } catch { return 'auto'; } };
+  const sattTid = (m) => {
+    root.dataset.tid = upplost(m);
+    tidKnappar.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tidVal === m)));
+  };
+  sattTid(lasTid());
+  tidKnappar.forEach((b) => b.addEventListener('click', () => {
+    try { localStorage.setItem('glimra-tid', b.dataset.tidVal); } catch {}
+    sattTid(b.dataset.tidVal);
+  }));
+
   // Mobilmeny
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.getElementById('huvudmeny');
@@ -78,15 +96,6 @@
     const input = ba.querySelector('input[type=range]');
     if (input) input.addEventListener('input', () => ba.style.setProperty('--pos', input.value + '%'));
   });
-
-  // Projektfilter
-  const filterButtons = document.querySelectorAll('[data-filter]');
-  filterButtons.forEach((b) => b.addEventListener('click', () => {
-    filterButtons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    document.querySelectorAll('#projektlista .project').forEach((card) => {
-      card.hidden = b.dataset.filter !== 'Alla' && card.dataset.cat !== b.dataset.filter;
-    });
-  }));
 
   // Kontaktformulär
   const form = document.querySelector('form[data-kontakt]');
@@ -132,23 +141,4 @@
     });
   }
 
-  // Cookie-samtycke. Sajten använder i dag inga spårningscookies; valet sparas
-  // så att eventuell statistik/pixel kan laddas först efter "Godkänn alla".
-  const KEY = 'glimra-samtycke';
-  const banner = document.getElementById('cookie-banner');
-  const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
-  const save = (v) => { try { localStorage.setItem(KEY, v); } catch {} };
-  const loadOptional = () => { /* Lägg till statistik/pixel här, och i CSP, när det behövs. */ };
-  const show = () => { if (banner) { banner.hidden = false; banner.querySelector('button')?.focus({ preventScroll: true }); } };
-  if (banner) {
-    const choice = read();
-    if (!choice) banner.hidden = false;
-    else if (choice === 'alla') loadOptional();
-    banner.querySelectorAll('[data-consent]').forEach((b) => b.addEventListener('click', () => {
-      save(b.dataset.consent);
-      banner.hidden = true;
-      if (b.dataset.consent === 'alla') loadOptional();
-    }));
-  }
-  document.querySelectorAll('[data-cookie-settings]').forEach((b) => b.addEventListener('click', show));
 })();
