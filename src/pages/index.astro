@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import SpotLayers from '../components/SpotLayers.astro';
-import { services, projects, process, testimonials, img, pressPdf } from '../data/site';
+import TidVal from '../components/TidVal.astro';
+import { services, projects, process, testimonials, guides, img, pressPdf } from '../data/site';
 
 const featured = ['tradgard-naset-i-goteborg', 'tradgard-orgryte-i-goteborg', 'brf-ojersjo-partille', 'bakat-frolunda-torg', 'interiorbelysning-villa-vassingso-i-onsala']
   .map((s) => projects.find((p) => p.slug === s)!)
@@ -34,15 +35,14 @@ const featured = ['tradgard-naset-i-goteborg', 'tradgard-orgryte-i-goteborg', 'b
       <p class="eyebrow">Ljusdesign · Göteborg & Västsverige</p>
       <h1 id="hero-rubrik">Låt trädgården glimra när mörkret faller</h1>
       <p class="lead">
-        Arkitektonisk ljusdesign för trädgård, fasad och utemiljö – och för hemmet inomhus. Av ljusdesignern
-        Kristina Karlberg, med provbelysning på plats innan något installeras.
+        Ljusdesign för trädgård, fasad och hem. Av ljusdesignern Kristina Karlberg, med provbelysning på plats innan något installeras.
       </p>
       <div class="hero__actions">
-        <a class="btn btn--primary" href="/kontakt/">Boka ljusrådgivning <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--primary" href="/kontakt/">Boka kostnadsfritt telefonmöte <span class="arrow" aria-hidden="true">→</span></a>
         <a class="btn btn--ghost" href="/projekt/">Se projekten</a>
       </div>
     </div>
-    <p class="hero__caption" aria-hidden="true">Trädgårdsbelysning · Glimra Ljusdesign</p>
+    <TidVal />
   </section>
 
   <!-- FILOSOFI -->
@@ -57,8 +57,6 @@ const featured = ['tradgard-naset-i-goteborg', 'tradgard-orgryte-i-goteborg', 'b
       <ul class="spec reveal" aria-label="Det Glimra alltid tänker på">
         <li><span>Bländning</span><span>Armaturer som inte bländar</span></li>
         <li><span>Färg</span><span>Rätt färgtemperatur och hög färgåtergivning</span></li>
-        <li><span>Rum</span><span>Placeringar som skapar djup</span></li>
-        <li><span>Klimat</span><span>Armaturer som tål kustklimat</span></li>
         <li><span>Natur</span><span>Hänsyn till insekter och nattdjur</span></li>
       </ul>
     </div>
@@ -72,17 +70,17 @@ const featured = ['tradgard-naset-i-goteborg', 'tradgard-orgryte-i-goteborg', 'b
           <p class="eyebrow">Projekt · Askim, Göteborg</p>
           <h2 id="story-rubrik" class="sr-only">Fasadbelysning i Askim, steg för steg</h2>
           <h3>Dold i mörkret</h3>
-          <p class="muted">Den här villan i New England-stil låg dold i mörkret under kvällstid. Scrolla för att vrida upp dimmern.</p>
+          <p class="muted">Den här villan i New England-stil låg dold i mörkret på kvällarna. Scrolla för att vrida upp dimmern.</p>
         </div>
         <div class="story__step">
           <p class="index">01</p>
           <h3>Provbelysning tillsammans med kunden</h3>
-          <p class="muted">Vi provbelyste på plats för att hitta rätt stil och placeringar på fasadarmaturerna. Valet blev lyktor med dimbara ljuskällor i varm färgtemperatur – en ljussättning som passar husets karaktär.</p>
+          <p class="muted">Vi provbelyste på plats för att hitta rätt stil och placering. Valet blev lyktor med dimbara ljuskällor i varm färgtemperatur.</p>
         </div>
         <div class="story__step">
           <p class="index">02</p>
           <h3>Växter som leder fram till entrén</h3>
-          <p class="muted">Fasadbelysningen kompletterades med ljus på utvalda växter och träd. Entrén blir mer välkomnande och synlig, och gångstigen känns tryggare kvällstid.</p>
+          <p class="muted">Ljus på utvalda växter och träd gör entrén mer välkomnande och gångstigen tryggare på kvällen.</p>
           <p><a class="link-arrow" href="/projekt/fasadbelysning-askim-i-goteborg/">Se hela projektet <span aria-hidden="true">→</span></a></p>
         </div>
       </div>
@@ -107,7 +105,7 @@ const featured = ['tradgard-naset-i-goteborg', 'tradgard-orgryte-i-goteborg', 'b
       <div class="section-head section-head--split reveal">
         <div>
           <p class="eyebrow">Tjänster</p>
-          <h2 id="tjanster" class="u">Rätt ljus från början – utan dyra felköp</h2>
+          <h2 id="tjanster" class="u">Rätt ljus från början, utan dyra felköp</h2>
         </div>
         <a class="link-arrow" href="/faq/">Vanliga frågor <span aria-hidden="true">→</span></a>
       </div>
@@ -154,6 +152,24 @@ const featured = ['tradgard-naset-i-goteborg', 'tradgard-orgryte-i-goteborg', 'b
     </div>
   </section>
 
+  <!-- GUIDER -->
+  <section class="section--tight" aria-labelledby="guider">
+    <div class="wrap">
+      <div class="section-head section-head--split reveal">
+        <div>
+          <p class="eyebrow">Guider</p>
+          <h2 id="guider">Bra ljus börjar med bra frågor</h2>
+        </div>
+        <a class="link-arrow" href="/guider/">Alla guider <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="guide-list">
+        {guides.map((g) => (
+          <li class="reveal"><a href={`/guider/${g.slug}/`}><span class="guide-list__title">{g.title}</span><span class="guide-list__kicker">{g.kicker}</span><span aria-hidden="true">→</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <!-- OM -->
   <section class="section alt" aria-labelledby="om">
     <div class="wrap split">
@@ -165,12 +181,10 @@ const featured = ['tradgard-naset-i-goteborg', 'tradgard-orgryte-i-goteborg', 'b
         <p class="eyebrow">Om Glimra</p>
         <h2 id="om">”Människor ska kunna njuta av vackert ljus i sin vardag”</h2>
         <p class="lead">
-          Glimra Ljusdesign drivs av Kristina Karlberg i Nya Varvet, Göteborg. Hon kombinerar konstnärligt uttryck
-          med tekniska lösningar och samarbetar med elektriker, arkitekter, snickare och trädgårdsmästare.
+          Glimra Ljusdesign drivs av Kristina Karlberg i Nya Varvet, Göteborg. Hon kombinerar konstnärligt uttryck med tekniska lösningar.
         </p>
         <p class="muted">
-          Inte knuten till någon leverantör – armaturerna väljs efter vad som passar platsen. Uppdrag oftast inom
-          cirka 10 mil från Göteborg.
+          Inte knuten till någon leverantör. Armaturerna väljs efter vad som passar platsen. Uppdrag oftast inom cirka 10 mil från Göteborg.
         </p>
         <a class="btn btn--ghost" href="/om-glimra-ljusdesign-i-goteborg/">Mer om Kristina</a>
       </div>
@@ -203,7 +217,7 @@ const featured = ['tradgard-naset-i-goteborg', 'tradgard-orgryte-i-goteborg', 'b
         <span class="press__label">Reportage i</span>
         <div>
           <p class="press__name">Allt om trädgård</p>
-          <p class="muted" style="margin:6px 0 0">Om färgtemperatur, spridningsvinklar och färgåtergivning – och om att ljussätta med hänsyn till insekter och nattlevande djur.</p>
+          <p class="muted" style="margin:6px 0 0">Om att ljussätta med hänsyn till insekter och nattlevande djur.</p>
         </div>
         <a class="link-arrow" href={pressPdf} target="_blank" rel="noopener">Läs reportaget (PDF) <span aria-hidden="true">→</span></a>
       </div>

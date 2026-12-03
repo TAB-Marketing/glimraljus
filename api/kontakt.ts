@@ -1,7 +1,8 @@
 // Kontaktformulär som Vercel-funktion (POST /api/kontakt).
 // Skydd: zod-validering, honeypot, minsta ifyllnadstid, rate limit per IP och
 // HTML-escape av allt användarinnehåll. Mejl skickas via Resend.
-// Utan RESEND_API_KEY körs formuläret i demoläge: svaret är ok men inget mejl skickas.
+// Saknas RESEND_API_KEY, KONTAKT_TILL eller KONTAKT_FRAN svarar funktionen 503 så att ingen
+// förfrågan försvinner tyst. Demoläge (låtsas-ok utan mejl) kräver uttryckligen KONTAKT_DEMO=1.
 import { z } from 'zod';
 
 const MIN_FILL_MS = 3000;
@@ -12,7 +13,8 @@ const hits = new Map<string, number[]>();
 const schema = z.object({
   namn: z.string().trim().min(2, 'Skriv ditt namn.').max(100),
   epost: z.string().trim().max(200).pipe(z.email('Kontrollera e-postadressen.')),
-  telefon: z.string().trim().max(40).optional().default(''),
+  telefon: z.string().trim().min(6, 'Skriv ett telefonnummer så vi kan ringa dig.').max(40),
+  tid: z.enum(['Förmiddag', 'Eftermiddag', 'Kväll', 'Spelar ingen roll']).optional().default('Spelar ingen roll'),
   meddelande: z.string().trim().min(10, 'Berätta lite mer i meddelandet.').max(5000),
   omrade: z.array(z.string().max(60)).max(10).optional().default([]),
   samtycke: z.literal('ja', { message: 'Du behöver godkänna att vi sparar uppgifterna.' }),
@@ -80,12 +82,17 @@ export async function POST(request: Request): Promise<Response> {
   const key = process.env.RESEND_API_KEY;
   const to = process.env.KONTAKT_TILL;
   const from = process.env.KONTAKT_FRAN;
-  if (!key || !to || !from) return reply(200, { ok: true, demo: true });
+  if (!key || !to || !from) {
+    if (process.env.KONTAKT_DEMO === '1') return reply(200, { ok: true, demo: true });
+    console.error('Kontaktformuläret saknar RESEND_API_KEY, KONTAKT_TILL eller KONTAKT_FRAN');
+    return reply(503, { ok: false, error: 'Formuläret är tillfälligt ur funktion. Ring gärna 073-776 19 22 eller mejla kristina@glimraljus.se.' });
+  }
 
   const rows: [string, string][] = [
     ['Namn', d.namn],
     ['E-post', d.epost],
-    ['Telefon', d.telefon || '–'],
+    ['Telefon', d.telefon],
+    ['Bästa tid att ringa', d.tid],
     ['Gäller', d.omrade.join(', ') || '–'],
   ];
   const html = `
