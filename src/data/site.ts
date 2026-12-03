@@ -27,20 +27,14 @@ export const contact = {
 // så fadar sajten mellan dem i stället.
 export const heroBilder: { dag?: string; natt?: string } = {};
 
-export const nav = [
-  {
-    label: 'Tjänster',
-    href: '/tjanster/',
-    children: [
-      { label: 'Ljusrådgivning', href: '/tjanster/ljusradgivning/' },
-      { label: 'Inomhusbelysning', href: '/tjanster/inomhusbelysning/' },
-      { label: 'Utomhusbelysning', href: '/tjanster/utomhusbelysning/' },
-    ],
-  },
-  { label: 'Projekt', href: '/projekt/' },
-  { label: 'Guider', href: '/guider/' },
-  { label: 'Om Kristina', href: '/om-glimra-ljusdesign-i-goteborg/' },
-  { label: 'Kontakt', href: '/kontakt/' },
+// Bara landningssidan ligger på main: menyn hoppar till sektioner på sidan.
+// Den kompletta sajtens meny (med undersidor) finns på branchen komplett-hemsida.
+export const nav: { label: string; href: string; children?: { label: string; href: string }[] }[] = [
+  { label: 'Tjänster', href: '/#tjanster' },
+  { label: 'Projekt', href: '/#projekt' },
+  { label: 'Så går det till', href: '/#process' },
+  { label: 'Om Kristina', href: '/#om' },
+  { label: 'Kontakt', href: '/#kontakt' },
 ];
 
 

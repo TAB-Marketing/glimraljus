@@ -1,23 +1,7 @@
 import type { APIRoute } from 'astro';
-import { projects, posts, guides } from '../data/site';
 
-const paths = [
-  '/',
-  '/tjanster/',
-  '/tjanster/ljusradgivning/',
-  '/tjanster/inomhusbelysning/',
-  '/tjanster/utomhusbelysning/',
-  '/projekt/',
-  ...projects.map((p) => `/projekt/${p.slug}/`),
-  '/guider/',
-  ...guides.map((g) => `/guider/${g.slug}/`),
-  '/om-glimra-ljusdesign-i-goteborg/',
-  '/nyheter/',
-  ...posts.map((p) => `/${p.slug}/`),
-  '/faq/',
-  '/kontakt/',
-  '/integritetspolicy/',
-];
+// Bara landningssidan ligger på main. Undersidorna finns på branchen komplett-hemsida.
+const paths = ['/'];
 
 export const GET: APIRoute = ({ site }) => {
   const urls = paths.map((p) => `  <url><loc>${new URL(p, site).href}</loc></url>`).join('\n');
